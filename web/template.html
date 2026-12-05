@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>笔墨流心 · 知乎内容学习宫殿</title>
+<style>
+/*__CSS__*/
+/*__LAYER2_CSS__*/
+/*__ASSISTANT_CSS__*/
+</style>
+</head>
+<!-- 施工单D·C-8（12-01）：chromeless 首帧即在（真源仍是 LAYOUT.ui.hudChromeless.enabled，src/ui.js 模块加载时同步校准）。
+     根因实证：app 是 type="module"（defer），旧写法只在 JS 里挂 class，verify 环境下首帧已按带边框底色提交，
+     .btn{transition:.15s} 让 selftest 量到冻结在起点值的插补色（先红证据：btnPlan[rgb(41,74,63)] 等 3 钮违例）。 -->
+<body class="chromeless">
+<canvas id="c"></canvas>
+
+<div class="ui">
+  <!--A19:top:start-->
+  <div class="top">
+    <div class="name">笔墨流心 · 知识宫殿<small>INKKEEP · ZHIHU KNOWLEDGE PALACE</small></div>
+    <div class="spacer"></div>
+    <button class="btn on" id="btnPlan" aria-expanded="false">今日路线</button>
+    <button class="btn" id="btnAssistant">学习助手</button>
+    <!--A19:menu:start-->
+    <div class="menuwrap" id="dataMenuWrap">
+      <button class="btn" id="btnDataMenu" type="button" aria-expanded="false" aria-controls="dataMenu">数据出处 ▾</button>
+      <div class="menu" id="dataMenu" aria-label="数据与出处">
+        <div class="badge" id="srcBadge">数据源 · <b>知乎公开检索快照</b></div>
+        <div class="badge" id="statBadge">条目 <b>—</b></div>
+        <div class="hud" id="hud"></div>
+        <button class="btn pri" id="btnData" type="button">学习数据 · 完整出处面板</button>
+      </div>
+    </div>
+    <!--A19:menu:end-->
+  </div>
+  <!--A19:top:end-->
+  <!-- 施工单D·C-9（12-01）：横屏档选站次级入口。不在 .top 内（不占顶栏布局预算，T18 分母不受扰动）；
+       竖屏 display:none，横屏档由 syncLandscapeRegime 挂入导览条右下。入口只增不减。 -->
+  <button class="btn" id="btnPlanStops" type="button" aria-label="选站：展开今日路线面板">选站 ▸</button>
+
+  <!-- M-14（11-30 试玩优先）：引导卡补 ✕ 强制关闭 + 正文独立滚动区。
+       病根（线上截图实证）：旧版无 ✕、≤520px 固定 max-height:132px 把正文裁在「练完这一座就」。 -->
+  <div class="darkhint" id="darkHint" role="note" aria-label="世界亮度说明">
+    <div class="dh-head"><b>世界此刻全暗</b><button class="dh-x" id="hintClose" type="button" aria-label="关闭这张引导卡（不会自动再弹出）">✕</button></div>
+    <div class="dh-body" id="hintBody">殿堂的亮度 = 该主题的平均掌握度，灯 = 练过才点亮。<br>
+      你还没在这台设备上练过任何一条知乎观点 —— 从右侧「今日路线」点一条，或点任意殿堂，练完这一座就亮。</div>
+    <button class="btn pri" id="hintGo">去练第一条</button>
+  </div>
+
+  <!-- 施工单H·H-2（12-02 队长令）：面板下方内容条目卡整体迁往「学习助手」页——迁移≠删除，
+       助手入口常驻顶栏（#btnAssistant），条目卡容器同名 #planBody 落在助手 overlay 内（selftest T11/T26 分母同点）。
+       今日路线面板自此只承担：移动方式 + 8 站线路列表（A28·① 切片断言本区无 id="planBody"）。 -->
+  <div class="plan" id="plan"><h4>今日路线 · 线路站点</h4>
+    <!-- 施工单F·F-5（12-01 队长令）：独立「起线」钮退役——它与线路站点第 1 站（知行斋）语义重复且白占一行；
+         起线入口 = 下方站点列表首站（未起线态自带「· 点击起线」自解释后缀，data-start-entry 为入口红线台账标记，
+         A22⑤/A24⑥/A26·⑧ 与 selftest T25 据此对账；起线动作复用 stopList 既有 tour.start('route')+jumpTo 唯一路径）。 -->
+    <div class="movepick" id="movePick" aria-label="移动方式">
+      <span class="mp-k">移动方式</span>
+      <button class="btn on" data-move="shoulder" type="button" title="第三人称越肩跟随，角色入画">越肩</button>
+      <button class="btn" data-move="teleport" type="button" title="站点间直接落位，高阻尼 ≤1.2s 到位">传送</button>
+    </div>
+    <!-- F-1（11-30）线路站点顺序列表：站序/进度/可点直达。与「移动方式」钮独立成区（小标题+编号竖列），
+         条目由 src/ui.js 的 renderStopList 按 LAYOUT.route.order × DATA.buildings.label 渲染（判据 smoke A21）。 -->
+    <div class="stops" id="stopBlock">
+      <div class="st-head"><span class="st-k">线路站点</span><span class="st-p" id="stopProgress">未起线</span></div>
+      <div id="stopList" data-start-entry="true"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="foot">学习状态存本机浏览器 · 无后端 · 信号可按 learn-kernel 契约导出 · <span id="genAt"></span></div>
+</div>
+
+<!-- 建筑 / 方法面板 -->
+<div class="sheet" id="sheet">
+  <button class="x" id="closeSheet">✕</button>
+  <div class="tagline" id="sTag"></div>
+  <div class="h" id="sName"></div>
+  <div class="sub" id="sSub"></div>
+  <div class="tabs" id="sTabs"></div>
+  <div class="body" id="sBody"></div>
+</div>
+
+<script type="module">
+//__THREE__
+
+//__KERNEL__
+//__PATH__
+//__ASSISTANT__
+//__DATA_PORT__
+//__PATH_CONFIG__
+//__WORLD__
+//__CAMERA__
+//__UI__
+//__LAYER2_UI__
+//__ASSISTANT_UI__
+//__MAIN__
+</script>
+</body>
+</html>

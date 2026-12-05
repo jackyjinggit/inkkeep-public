@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "project": "笔墨流心",
+  "role": "建筑原型介绍（landmarkNotes）· 与 data/world-data.json 的 52 条知乎内容物理分层：本文件独立存在，界面独立呈现，绝不并入 items。2026-11-30 起内容来源已由「百科待抓」改为「队内自写」（kind=internal，全部无 source 字段，名牌标注「队内撰写」，绝不挂第三方名）。",
+  "reason": "百科抓取留档（2026-11-29 实测）：本机对 zh.wikipedia.org 全部端点（含 REST summary、api.php、zh.m 域）连接层不可达（curl 000），r.jina.ai 等读代理与镜像站同样不可达；baike.baidu.com 词条页被反爬安全验证拦截（403），且其文本条款为 CC BY-NC-SA 系（非商业），对参赛件后续商用路径许可不明确。按判据纪律：抓取不可行或许可不明确 → 绝不凭记忆标注百科来源。2026-11-30 队长裁定：改为队内自写并明确标注（entries.kind=internal）；本 reason 与 fetchProbe 保留作那次实测的记录。日后若在网络可达环境补抓百科真条目，须改 kind=encyclopedia 并逐条带 source/license/retrievedAt，smoke A18·⑤ 会按 kind 分流校验。",
+  "fetchProbe": [
+    { "channel": "curl https://zh.wikipedia.org/api/rest_v1/page/summary/*", "result": "connect failed (000)", "at": "2026-11-29" },
+    { "channel": "curl https://zh.wikipedia.org/w/api.php", "result": "connect failed (000)", "at": "2026-11-29" },
+    { "channel": "curl https://baike.baidu.com/item/*", "result": "403 安全验证", "at": "2026-11-29" },
+    { "channel": "curl https://r.jina.ai/*", "result": "connect failed (35/000)", "at": "2026-11-29" }
+  ],
+  "candidates": [
+    { "buildingId": "longtext", "plannedTitle": "知行合一" },
+    { "buildingId": "question", "plannedTitle": "苏格拉底式对话" },
+    { "buildingId": "feynman", "plannedTitle": "费曼学习法" },
+    { "buildingId": "chunking", "plannedTitle": "组块" },
+    { "buildingId": "spaced", "plannedTitle": "间隔重复" },
+    { "buildingId": "pkm", "plannedTitle": "卡片盒笔记法" },
+    { "buildingId": "ai", "plannedTitle": "大规模语言模型" },
+    { "buildingId": "recall", "plannedTitle": "提取练习" }
+  ],
+  "entries": [
+    {
+      "kind": "internal",
+      "buildingId": "longtext",
+      "title": "知行合一",
+      "keyword": "长文殿",
+      "blurb": "长文殿取名「知行斋」：一条知识读完不练，只算知了半程。王阳明说知是行之始、行是知之成——把一篇长文从头读到尾再动手用一次，才算过殿。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "question",
+      "title": "苏格拉底式对话",
+      "keyword": "众议堂",
+      "blurb": "众议堂不供标准答案，只把同一问题下真实相左的回答并置成座。苏格拉底式的对话不为辩赢，为顺着追问往下走——逛完这一殿，想再问一句就是收获。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "feynman",
+      "title": "费曼学习法",
+      "keyword": "讲堂",
+      "blurb": "讲堂特意不设讲台，只留对面一排空座。费曼学习法的原型意象就在这：讲不给外行听，不知道自己哪里没懂；讲得顺，才是真懂。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "chunking",
+      "title": "组块",
+      "keyword": "藏书阁",
+      "blurb": "藏书阁不按单本书上架，按「一捆」上架。工作记忆一次只能抓住寥寥几件，人把零散知识打包成块才能搬得动——阁里的分层书架就是组块本身的样子。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "spaced",
+      "title": "间隔重复",
+      "keyword": "记忆塔",
+      "blurb": "塔的轮廓照着遗忘曲线起势：先陡后缓。间隔重复同理——记忆在快要忘掉又捞回来的时刻长得最牢，塔阶越往上间距越宽，就是这条曲线的建筑版。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "pkm",
+      "title": "卡片盒笔记法",
+      "keyword": "回廊",
+      "blurb": "回廊的每间小屋都彼此有门，没有主厅，从任何一间进都可以。卡片盒笔记法的要义不在卡片多少，在链接——知识连起来才生长，逛回廊就是在走一张笔记网。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "ai",
+      "title": "大规模语言模型",
+      "keyword": "辩台",
+      "blurb": "辩台临水而立，一侧是人，一侧是机器。大规模语言模型能模仿语言的形状，却不必知道自己「懂」什么——这座台子存在的意义是把界线摆到眼前，供路过对看。",
+      "license": "队内撰写 · 笔墨流心"
+    },
+    {
+      "kind": "internal",
+      "buildingId": "recall",
+      "title": "提取练习",
+      "keyword": "练习场",
+      "blurb": "练习场是一片空地，没有书可对。提取练习讲的就是这件事：回看十遍不如合上回想一遍，把记忆捞出来的那个动作，才是把它刻深的凿子。",
+      "license": "队内撰写 · 笔墨流心"
+    }
+  ]
+}

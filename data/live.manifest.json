@@ -1,0 +1,50 @@
+{
+ "at": "2026-12-05T06:43:11.321Z",
+ "base": "https://naughty-chicken-d3ftih1x13c58251-1459612981.tcloudbaseapp.com",
+ "files": {
+  "landmarks.json": {
+   "sha256": "a1b807c0c30dc0fe77a127cc6b97f030ab1fe125f739b681fb1e1a0108abda1d",
+   "bytes": 5452
+  },
+  "models/ai.glb": {
+   "sha256": "80059ed4eb93691de09b7904f3dff496dfa904d6610b2e7acf61f340b939f4a7",
+   "bytes": 4410464
+  },
+  "models/chunking.glb": {
+   "sha256": "bbe0e26faf1dd6dd2bd1d3aea97a2cc5783468c8bcc675b0a2d3292704d99a9a",
+   "bytes": 4415080
+  },
+  "models/feynman.glb": {
+   "sha256": "c9bb94a92f1fbb2d28918821bac52dade3da473f27e00942b2a50110140e72ea",
+   "bytes": 3972400
+  },
+  "models/knowledge-dome.glb": {
+   "sha256": "4f8e898802d1dbf6538895a36f595f3dca13e0c2c9eaeb59d2aed95b7ccbe80b",
+   "bytes": 4006160
+  },
+  "models/pkm.glb": {
+   "sha256": "b6539f1e6ea1eef26957aa43b4a423feb78db3648f6839d8c854c3a08871feca",
+   "bytes": 4113812
+  },
+  "models/question.glb": {
+   "sha256": "b31771caa7bb70690d476a8eef65496bac7713df9cc41cd12465697d4ab86ec3",
+   "bytes": 4238968
+  },
+  "models/recall.glb": {
+   "sha256": "f64b770422604c02e0806535d0bb6d0bb9d019ec36d77311d6c3d291a7f222a3",
+   "bytes": 4659004
+  },
+  "models/spaced.glb": {
+   "sha256": "14a24de3d52ddbf579f9e5edb4386c59e31bb6d0e3ace48719a155d87b69ecec",
+   "bytes": 4166416
+  },
+  "sprites/liukan.json": {
+   "sha256": "1062e277d447280cad48f9e2defea6c93d040d7b95d3dae849df5b34c102c3b0",
+   "bytes": 2837
+  },
+  "sprites/liukan.png": {
+   "sha256": "a02522d10a419312a8a0a916f4d3f000db9d6720483d85f015c440590da528b9",
+   "bytes": 632575
+  }
+ }
+}

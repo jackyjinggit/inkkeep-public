@@ -1,0 +1,24 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+*.zip
+*.db
+*.sqlite3
+.DS_Store
+dist/
+build/
+.venv/
+venv/
+*.log
+artifacts/
+screenshots/
+
+# 内部施工单/方法论/调研件不进交付仓（真源在冲刺目录，含实名与内部口径）
+docs/施工单*.md
+docs/方法论*.md
+docs/参考_*
+docs/*可抄清单*
+_*.txt
+_*.mjs
+tools/_*

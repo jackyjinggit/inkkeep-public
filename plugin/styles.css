@@ -1,0 +1,170 @@
+/* Inkkeep plugin styles */
+
+.inkkeep-palace-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0a0a0a;
+  color: #e8e8e0;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.inkkeep-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #1e1e1e;
+  background: #0d0d0d;
+}
+
+.inkkeep-toolbar button {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  color: #aaa;
+  font-size: 12px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.inkkeep-toolbar button:hover,
+.inkkeep-toolbar button.active {
+  background: #242424;
+  color: #fff;
+  border-color: #3a3a3a;
+}
+
+.inkkeep-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.inkkeep-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.inkkeep-card {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  width: min(360px, 90%);
+  background: #111;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.inkkeep-card.show {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+.inkkeep-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.inkkeep-card p {
+  font-size: 0.82rem;
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.inkkeep-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.inkkeep-card-actions button {
+  flex: 1;
+  padding: 7px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.inkkeep-btn-primary {
+  background: #e8e8e0;
+  color: #111;
+}
+
+.inkkeep-btn-secondary {
+  background: #1c1c1c;
+  color: #666;
+  border: 1px solid #2a2a2a !important;
+}
+
+.inkkeep-stats-panel {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inkkeep-stat-box {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.inkkeep-stat-box .label {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.inkkeep-stat-box .value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e8e8e0;
+}
+
+.inkkeep-npc {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.inkkeep-npc .avatar {
+  width: 36px;
+  height: 36px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.inkkeep-npc .bubble {
+  background: #141414;
+  border: 1px solid #242424;
+  border-radius: 10px 10px 2px 10px;
+  padding: 6px 10px;
+  max-width: 160px;
+  font-size: 11px;
+  color: #666;
+  line-height: 1.5;
+}

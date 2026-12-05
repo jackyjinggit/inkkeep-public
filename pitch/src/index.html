@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>笔墨流心 Inkkeep · 交互式路演</title>
+<meta name="description" content="读过的知识，怎样成为你的？笔墨流心 Inkkeep 的七屏交互式路演。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body data-screen="1">
+
+<div class="backdrop" aria-hidden="true"></div>
+<div class="backdrop-veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="chrome">
+  <a class="brand" href="#s1" data-jump="1">笔墨流心 <span>INKKEEP</span><i>／ 路演</i></a>
+  <div class="chrome-right">
+    <span class="counter" aria-live="polite"><b id="curNum">01</b><span> / 07</span></span>
+    <button class="mini" id="fullBtn" type="button" aria-pressed="false">全屏演示</button>
+  </div>
+</header>
+
+<nav class="rail" aria-label="逐屏导航"><ol id="railList"></ol></nav>
+
+<main id="deck">
+
+  <!-- 1 · 开场 -->
+  <section class="screen hero" id="s1" data-index="1" data-label="开场" aria-labelledby="h1">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">笔墨流心 Inkkeep · 交互式路演</p>
+      <h1 class="reveal" id="h1" style="--d:1">读过的知识，<br><em>怎样成为你的？</em></h1>
+      <p class="lede reveal" style="--d:2">从一篇知乎回答开始，亲手点亮一座知识殿堂。</p>
+      <div class="actions reveal" style="--d:3">
+        <a class="btn primary" href="#s2" data-jump="2">开始演示 <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="product/index.html" target="_blank" rel="noopener">直接体验 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="fine reveal" style="--d:4">7 屏 · 约 2 分钟 · 不需要安装 Obsidian · 无需登录</p>
+    </div>
+    <p class="hero-caption" aria-hidden="true">产品实拍画面 · 8 座殿堂 / 52 条真实内容</p>
+  </section>
+
+  <!-- 2 · 问题 -->
+  <section class="screen" id="s2" data-index="2" data-label="问题">
+    <div class="wrap two">
+      <div class="col text">
+        <p class="eyebrow reveal">01 / 问题</p>
+        <h2 class="reveal" style="--d:1">读过、收藏过，<br>却未必能<em>独立讲出来</em>。</h2>
+        <p class="lede reveal" style="--d:2">收藏夹越来越长，能复述的观点没有变多。输入很轻，输出很难。</p>
+        <p class="note reveal" style="--d:3">这里不放调查数字，也不承诺学习效果 —— 只请你亲手试一次差别。</p>
+      </div>
+      <div class="col visual reveal" style="--d:2">
+        <div class="contrast" id="contrast">
+          <div class="contrast-top">
+            <span id="contrastState">阅读中 · 原文可见</span>
+            <button class="mini" id="contrastToggle" type="button">合上原文</button>
+          </div>
+          <div class="page" id="contrastPage">
+            <p class="page-quote" id="contrastQuote">载入真实内容…</p>
+            <div class="page-veil" id="contrastVeil" hidden><span>原文已遮住</span></div>
+          </div>
+          <div class="contrast-out" id="contrastOut" hidden>
+            <label for="contrastInput">不看原文，用自己的话写一句：</label>
+            <textarea id="contrastInput" rows="3" placeholder="试着讲出来…"></textarea>
+            <p class="contrast-reply" id="contrastReply" hidden>这一句是你自己输出的。差别就在这里 —— 不评判对错，也不打分。</p>
+          </div>
+          <p class="contrast-foot">原文取自项目真实数据快照 · <a id="contrastSource" href="#" target="_blank" rel="noopener">查看知乎原文 ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · 核心想法 -->
+  <section class="screen" id="s3" data-index="3" data-label="核心想法">
+    <div class="wrap two">
+      <div class="col text">
+        <p class="eyebrow reveal">02 / 核心想法</p>
+        <h2 class="reveal" style="--d:1">把读过的东西，<br>变成一座<br><em>可以走动的城</em>。</h2>
+        <p class="lede reveal" style="--d:2">知乎公开检索到的真实内容，按主题住进 8 座殿堂；条目之间的关联，由数据自己连成道路。</p>
+        <div class="detail reveal" id="hallDetail" style="--d:3">
+          <p class="detail-hint">点一座殿堂，看它真实装着什么。</p>
+        </div>
+      </div>
+      <div class="col visual reveal" style="--d:2">
+        <div class="town-frame" id="townMap3" aria-label="知识殿堂示意图，可点击选择"></div>
+        <p class="caption">示意图 · 按真实建筑坐标与关系边绘制，可点也可用键盘选择</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · 亲手体验 -->
+  <section class="screen" id="s4" data-index="4" data-label="亲手体验">
+    <div class="wrap two">
+      <div class="col text">
+        <p class="eyebrow reveal">03 / 亲手体验</p>
+        <h2 class="reveal" style="--d:1">两分钟，<br><em>真的做一次</em>。</h2>
+        <p class="lede reveal" style="--d:2">用一条真实知乎回答，走完「阅读 → 遮挡 → 写下解释 → 对照 → 自评」。</p>
+        <div class="isolation reveal" style="--d:3">
+          <b>关于保存 · 请先看这条</b>
+          <p>这一步只把一次自评写进<strong>本次浏览</strong>（sessionStorage，键 <code>inkkeep.pitch.demo.v1</code>），用于下一屏的视觉反馈。</p>
+          <p>它<strong>不调用</strong>学习内核、不计算掌握度或复习时间，也<strong>不写入</strong>正式产品的学习记录。想真正练一次，可随时打开正式产品。</p>
+        </div>
+      </div>
+      <div class="col visual reveal" style="--d:2">
+        <div class="demo" id="demo">
+          <ol class="steps" id="demoSteps" aria-label="练习步骤"></ol>
+          <div class="demo-body" id="demoBody"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · 看见反馈 -->
+  <section class="screen" id="s5" data-index="5" data-label="看见反馈">
+    <div class="wrap two">
+      <div class="col text">
+        <p class="eyebrow reveal">04 / 看见反馈</p>
+        <h2 class="reveal" style="--d:1">一次自评，<br>让一座殿堂<em>亮起来</em>。</h2>
+        <div class="reveal" id="feedbackText" style="--d:2"></div>
+      </div>
+      <div class="col visual reveal" style="--d:2">
+        <div class="town-frame" id="townMap5" aria-label="练习后的世界状态示意图"></div>
+        <p class="caption" id="feedbackCaption"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · 可信与边界 -->
+  <section class="screen" id="s6" data-index="6" data-label="可信与边界">
+    <div class="wrap two">
+      <div class="col text">
+        <p class="eyebrow reveal">05 / 可信与边界</p>
+        <h2 class="reveal" style="--d:1">哪些是真的，<br>哪些<em>还没做完</em>。</h2>
+        <div class="tabs reveal" id="boundaryTabs" role="tablist" aria-label="边界分类" style="--d:2">
+          <button type="button" role="tab" data-tab="done" aria-selected="true">已实现</button>
+          <button type="button" role="tab" data-tab="pending" aria-selected="false">待验证</button>
+          <button type="button" role="tab" data-tab="next" aria-selected="false">后续计划</button>
+        </div>
+        <ul class="boundary-list reveal" id="boundaryList" style="--d:3"></ul>
+        <p class="note">网页可独立使用；Obsidian 插件是扩展形态，不是本页的前提。</p>
+      </div>
+      <div class="col visual reveal" style="--d:2">
+        <div class="source-card">
+          <div class="source-row"><span>内容来源</span><a id="sourceLink" href="#" target="_blank" rel="noopener">查看知乎原文 ↗</a></div>
+          <div class="source-row"><span>快照时间</span><b id="snapshotTime">—</b></div>
+          <div class="source-row"><span>核对状态</span><b id="verifySummary">—</b></div>
+          <div class="scale4" id="verifyScale" aria-label="四档核对状态计数"></div>
+          <div class="source-row"><span>缺失字段</span><span id="missingNote">—</span></div>
+          <p class="source-note" id="sourceHonesty"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · 收尾 -->
+  <section class="screen end" id="s7" data-index="7" data-label="收尾">
+    <div class="end-inner">
+      <p class="eyebrow reveal">06 / 收尾</p>
+      <h1 class="reveal" style="--d:1">让读过的，<br><em>真的成为你的。</em></h1>
+      <p class="lede reveal" style="--d:2">不是多收藏一篇，是多一次自己讲出来。</p>
+      <div class="actions reveal" style="--d:3">
+        <a class="btn primary" id="liveProduct" href="#" target="_blank" rel="noopener">打开正式产品 <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="product/index.html" target="_blank" rel="noopener">在本页体验完整产品 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="end-links reveal" style="--d:4">
+        <a href="#s1" data-jump="1">回到开场</a>
+        <a href="#s6" data-jump="6">查看出处与边界</a>
+        <a href="#s4" data-jump="4">再做一次练习</a>
+      </div>
+      <details class="credits reveal" style="--d:5">
+        <summary>来源与授权说明</summary>
+        <p>画面为本项目 WebGL 小镇的产品实拍截图；内容、建筑坐标与关系边取自仓内 <code>data/world-data.json</code>（知乎公开接口快照，逐条保留原文链接与抓取时间）；练习步骤沿用 <code>src/methods.js</code> 的遮挡回忆口径，演示不调用学习内核。完整台账见仓库内 <code>pitch/CREDITS.md</code>。</p>
+      </details>
+      <p class="fine reveal" style="--d:6">独立路演入口，不替换正式产品 · 无外部字体 / CDN / 统计脚本 / 自动播放声音</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+<p class="scroll-hint" id="scrollHint">滚动 / ↑↓ / 空格 逐屏 · 数字 1–7 直达 · F 全屏</p>
+
+<script src="data.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+*{margin:0;padding:0;box-sizing:border-box}
+/* M-11：body 防下拉刷新/橡皮筋；#c 拦触摸手势（默认 pass）——canvas 上的单指拖拽不再与页面滚动打架，
+   文档级 touchmove 在 Chrome 56+/iOS Safari 11.3+ 默认 passive，裸 preventDefault 会静默失效，所以靠这道闸。 */
+body{background:#172d29;color:#233b33;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden;overscroll-behavior:contain}
+#c{position:fixed;inset:0;display:block;touch-action:none}
+.ui{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+/* 顶栏 */
+.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;padding:14px 20px;
+  background:linear-gradient(to bottom,rgba(4,7,12,.86),transparent)}
+.top .name{font-size:15px;font-weight:700;letter-spacing:.06em}
+.top .name small{display:block;font-weight:400;font-size:10.5px;color:#6d7686;letter-spacing:.14em;margin-top:2px}
+.badge{pointer-events:all;font-size:11px;color:#8fa3bf;background:#f2eee3;border:1px solid #d5cdbb;border-radius:20px;padding:4px 11px;cursor:default}
+.badge b{color:#cfe0f5;font-weight:600}
+.spacer{flex:1}
+.btn{pointer-events:all;cursor:pointer;font-size:12px;border-radius:8px;padding:7px 13px;border:1px solid #d5cdbb;background:#f4efe3;color:#354c42;transition:.15s}
+.btn:hover{background:#e8e4d7;color:#fff}
+.btn.on{background:#233b33;color:#fcf7eb;border-color:#233b33}
+.btn.pri{background:#294a3f;color:#fcf7eb;border-color:#294a3f;font-weight:600}
+.btn.pri:hover{background:#fff}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* HUD 指标（M-13 改版后不再左上常驻：整列收进顶栏「数据与出处」菜单，默认折叠，见 .menu 规则） */
+.hud{position:absolute;top:64px;left:20px;display:flex;flex-direction:column;gap:8px}
+.kpi{pointer-events:all;background:rgba(249,245,235,.94);border:1px solid #d5cdbb;border-radius:10px;padding:8px 12px;min-width:132px;backdrop-filter:blur(8px)}
+.kpi .v{font-size:19px;font-weight:700;color:#233b33;line-height:1.1}
+.kpi .k{font-size:10.5px;color:#56675d;letter-spacing:.09em;margin-top:2px}
+.kpi.warn .v{color:#845b23}
+
+/* ── M-13（清单 #4）「数据与出处」折叠菜单：徽章 + KPI 列 + 完整面板入口都收进来 ── */
+.menuwrap{position:relative;pointer-events:all;flex:none}
+.menu{position:absolute;top:calc(100% + 10px);right:0;display:none;flex-direction:column;gap:8px;
+  min-width:300px;max-width:min(430px,94vw);max-height:min(62vh,520px);overflow:auto;padding:12px;
+  background:var(--paper,#f9f5eb);border:1px solid var(--edge,#d5cdbb);border-radius:14px;
+  box-shadow:var(--panel-shadow,0 18px 55px #172d2929);z-index:24;pointer-events:all}
+.menu.open{display:flex}
+.menu .hud{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.menu .kpi{min-width:0;backdrop-filter:none}
+.menu .badge{align-self:flex-start}
+.menu .btn{align-self:stretch;text-align:center}
+
+/* 今日路线面板内：移动方式钮（E-4 后=越肩/传送，键数现算自 LAYOUT.ui.moves，T17 同源闸断言）；施工单F·F-5 起线钮退役，起线=点线路站点第 1 站（同一 tour.start('route',{move}) 路径） */
+.movepick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.movepick .mp-k{font-size:11px;letter-spacing:.12em;color:var(--ink-muted,#56675d)}
+.movepick .btn{padding:5px 10px;font-size:12px}
+
+/* F-1（11-30）线路站点顺序列表：独立成区（虚线分隔 + 小标题 + 编号竖列），与移动方式三钮形态不混淆。
+ * 条目 = 整行按钮（编号圆点 + 殿堂中文名），当前站 .on 高亮；点击复用传送路径（ui.js stopList 处理器）。 */
+.stops{margin:0 0 10px;padding-top:9px;border-top:1px dashed #d5cdbb}
+.st-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11px;letter-spacing:.14em;color:#56675d;font-weight:600;margin-bottom:7px}
+.st-head .st-p{letter-spacing:.02em;font-weight:600;color:var(--forest,#294a3f)}
+#stopList{display:flex;flex-direction:column;gap:4px}
+.stopbtn{pointer-events:all;display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;
+  font-size:12px;padding:5px 8px;border:1px solid #ded6c6;border-radius:8px;background:#f2eee3;color:#42564c;transition:.15s}
+.stopbtn i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:#e3dccb;color:#56675d;
+  font-size:10px;display:inline-flex;align-items:center;justify-content:center}
+.stopbtn:hover{border-color:#54766a;background:#eae5d6}
+.stopbtn.on{background:#233b33;color:#fcf7eb;border-color:#233b33}
+.stopbtn.on i{background:#d6b56b;color:#233b33;font-weight:700}
+
+/* 空状态：世界全暗 = 你还没练过（不是 bug，是设计）
+ * M-14（11-30 试玩优先）：改纵向 flex——标题行（含 ✕）与底部按钮固定，正文 .dh-body 独立滚动，
+ * 高度自适应视口（max-height 用 vh），根治线上「正文裁在‘练完这一座就’」的截断；
+ * bottom 从 88px 抬到 132px，让开 .world-controls（其底边 77px + 一行按钮 ≈44px），互不遮挡。 */
+.darkhint{position:absolute;left:20px;bottom:132px;width:min(322px,calc(100vw - 24px));pointer-events:all;display:none;
+  max-height:min(46vh,340px);flex-direction:column;
+  background:rgba(249,245,235,.96);border:1px solid #d5cdbb;border-left:3px solid #845b23;border-radius:10px;
+  padding:12px 14px;font-size:12px;line-height:1.62;color:#42564c;backdrop-filter:blur(10px)}
+.darkhint.show{display:flex}
+.dh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex:none;margin-bottom:2px}
+.dh-body{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}
+.dh-x{flex:none;min-width:30px;min-height:30px;border:1px solid #d5cdbb;border-radius:8px;background:#f2eee3;
+  color:#556;font-size:15px;line-height:1;cursor:pointer;padding:4px 8px}
+.dh-x:hover{color:#111;border-color:#845b23}
+.darkhint b{color:#845b23;font-size:13px}
+.darkhint .btn{margin-top:9px;flex:none}
+
+/* 路线 */
+.plan{position:absolute;top:64px;right:20px;width:268px;pointer-events:all;
+  background:rgba(249,245,235,.96);border:1px solid #d5cdbb;border-radius:12px;padding:12px;backdrop-filter:blur(10px);
+  max-height:min(60vh,520px);overflow:auto}
+.plan h4{font-size:11px;letter-spacing:.14em;color:#56675d;margin-bottom:9px;font-weight:600}
+.task{border:1px solid #ded6c6;border-radius:9px;padding:9px 10px;margin-bottom:7px;background:#f2eee3;transition:.15s}
+.task:hover{border-color:#54766a}
+.task .t{font-size:12.5px;color:#233b33;line-height:1.45;margin-bottom:5px}
+.task .m{display:flex;align-items:center;gap:6px;font-size:11px;color:#56675d} /* 施工单D·D09（12-01 五档实测 10.5px <11px）：提到 11px，方法论 D1 可读性下限 */
+.task .m em{font-style:normal;background:#e9e5d8;border:1px solid #d5cdbb;border-radius:4px;padding:1px 6px;color:#42564c}
+.task.go{cursor:pointer}
+.task .done{color:#356447}
+.empty{font-size:11.5px;color:#5f6d80;line-height:1.6}
+
+/* 卡片 / 面板 */
+/* 施工单D·N1 根因（12-01 探针 d_ws 实证）：.sheet 收起态只有 opacity:0 + pointer-events:none，
+ * 而子级 .tab 自带 pointer-events:all 把命中重新点亮——隐藏的方法卡仍在屏幕中央吃 elementFromPoint，
+ * 375px 下正压 #btnRoute（T20 确定性红灯的机制本体）。补 visibility 收口：隐藏层整子树不可点、不可读屏。 */
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);width:min(760px,93vw);
+  max-height:86vh;overflow:auto;background:#f9f5eb;border:1px solid #d5cdbb;border-radius:16px;padding:22px 24px;
+  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s;backdrop-filter:blur(14px);z-index:20}
+.sheet.show{opacity:1;pointer-events:all;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+.sheet .x{position:absolute;top:14px;right:16px;background:none;border:none;color:#556;font-size:18px;cursor:pointer}
+.sheet .x:hover{color:#ccd}
+.tagline{font-size:10.5px;letter-spacing:.15em;color:#56675d;text-transform:uppercase}
+.h{font-size:20px;font-weight:700;margin:5px 0 3px}
+.sub{font-size:12px;color:#56675d;margin-bottom:16px}
+.item{border:1px solid #ded6c6;border-radius:11px;padding:13px 15px;margin-bottom:11px;background:#f2eee3}
+.item .it{font-size:14px;font-weight:600;color:#233b33;line-height:1.45;margin-bottom:6px}
+.item .meta{display:flex;flex-wrap:wrap;gap:7px;font-size:11px;color:#56675d;margin-bottom:8px}
+.item .meta span{background:#e9e5d8;border:1px solid #d5cdbb;border-radius:5px;padding:2px 7px}
+.item .meta a{color:#365e50;text-decoration:none}
+.item .meta a:hover{text-decoration:underline}
+.item .txt{font-size:12.5px;color:#42564c;line-height:1.75}
+.item .txt.blur{filter:blur(4.2px);user-select:none;transition:filter .35s}
+.item .txt.reveal{filter:none;user-select:auto}
+.item .more{font-size:11px;color:#56675d;margin-top:6px}
+.mastery{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11px;color:#56675d}
+.bar{flex:1;height:5px;background:#dddacc;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6f9f,#4fb8a0);transition:width .4s}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+.tab{pointer-events:all;cursor:pointer;font-size:12px;padding:6px 12px;border-radius:18px;border:1px solid #d5cdbb;background:#f2eee3;color:#42564c}
+.tab.on{background:#294a3f;color:#fcf7eb;border-color:#294a3f;font-weight:600}
+.body{border-top:1px solid #ded6c6;padding-top:14px}
+.q{font-size:13px;color:#42564c;line-height:1.7;margin-bottom:10px}
+.q b{color:#845b23}
+textarea,input[type=text]{width:100%;background:#fffcf4;border:1px solid #c9c3b0;border-radius:9px;color:#233b33;
+  font-size:13px;font-family:inherit;padding:10px 12px;line-height:1.6;resize:vertical;pointer-events:all}
+textarea:focus,input:focus{outline:none;border-color:#54766a}
+.scale{display:flex;gap:7px;margin:12px 0}
+.scale button{flex:1;pointer-events:all;cursor:pointer;padding:9px 0;border-radius:8px;border:1px solid #d5cdbb;background:#f2eee3;color:#354c42;font-size:12.5px}
+.scale button:hover{background:#e8e4d7;border-color:#54766a;color:#fff}
+.row{display:flex;gap:9px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.note{font-size:11px;color:#56675d;line-height:1.65;margin-top:12px;border-left:2px solid #d5cdbb;padding-left:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.plan{display:none}}
+
+/* 信号流 */
+.sig{font-size:11.5px;color:#7f90a6;font-family:ui-monospace,Consolas,monospace;line-height:1.85;
+  background:#efebdf;border:1px solid #ded6c6;border-radius:9px;padding:10px 12px;max-height:190px;overflow:auto}
+.sig div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig .ok{color:#356447}
+.sig .id{color:#4b6c8c}
+
+/* 提示 */
+.toast{position:absolute;bottom:26px;left:50%;transform:translateX(-50%) translateY(12px);opacity:0;
+  background:#f2eee3;border:1px solid #2c4a6a;border-radius:22px;padding:8px 18px;font-size:12px;color:#c6d6e8;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.foot{position:absolute;bottom:10px;left:16px;font-size:10.5px;color:#4a5666;letter-spacing:.04em;pointer-events:none}
+.foot a{color:#5d7590}
+
+/* ══════════════ 首次体验 · 夜色里的知识美术馆 ══════════════
+   只在世界与界面侧：墨蓝/炭黑底、银灰字、暖金只给当前焦点与推荐路线。
+   中文标题用本地宋体回退，正文用系统无衬线保证可读；不引外部字体。 */
+:root{
+  --mia-ink:#172d29;
+  --mia-panel:rgba(9,15,24,.94);
+  --mia-strong:#eef2f7;
+  --mia-silver:#cbd5e2;
+  --mia-muted:#9fb2c8;
+  --mia-gold:#e3b45c;
+  --mia-line:rgba(154,178,208,.18);
+}
+#miaIntro{position:fixed;inset:0;z-index:70;display:none;align-items:center;
+  background:linear-gradient(102deg,rgba(5,9,15,.97) 0%,rgba(5,9,15,.93) 34%,rgba(5,9,15,.52) 64%,rgba(5,9,15,.10) 100%)}
+#miaIntro.show{display:flex;animation:miaFade .42s ease both}
+.mia-intro-inner{width:min(610px,54vw);padding:0 24px 0 clamp(28px,7vw,108px)}
+.mia-rule-mark{width:46px;height:2px;background:var(--mia-gold);margin-bottom:26px}
+.mia-kicker{font-size:11.5px;letter-spacing:.24em;color:var(--mia-muted);margin-bottom:18px}
+.mia-title{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  font-size:clamp(33px,4.2vw,58px);font-weight:600;line-height:1.36;letter-spacing:.045em;color:var(--mia-strong)}
+.mia-lead{font-size:16px;line-height:1.95;color:var(--mia-silver);margin:22px 0 34px;max-width:26em}
+.mia-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mia-btn{min-height:44px;padding:11px 22px;border-radius:9px;font-size:14px;font-family:inherit;cursor:pointer;
+  border:1px solid var(--mia-line);background:rgba(12,20,31,.6);color:var(--mia-silver);transition:background .18s,border-color .18s,color .18s}
+.mia-btn:hover{border-color:var(--mia-gold);color:#fff}
+.mia-btn.primary{background:var(--mia-gold);border-color:var(--mia-gold);color:#111721;font-weight:600}
+.mia-btn.primary:hover{background:#f0c77c;color:#0a0e15}
+.mia-btn.quiet{border-color:transparent;background:none;color:var(--mia-muted);min-height:40px;padding:8px 6px}
+.mia-btn.quiet:hover{color:#fff}
+.mia-btn:focus-visible,.mia-link:focus-visible,.mia-replay:focus-visible{outline:2px solid var(--mia-gold);outline-offset:3px}
+.mia-link{background:none;border:none;padding:6px 2px;color:var(--mia-silver);font-size:13px;font-family:inherit;
+  cursor:pointer;text-decoration:underline;text-decoration-color:rgba(203,213,226,.4);text-underline-offset:4px}
+.mia-link:hover{color:var(--mia-gold)}
+.mia-intro-foot{position:absolute;left:clamp(28px,7vw,108px);bottom:30px;font-size:12.5px;line-height:1.8;color:var(--mia-muted)}
+.mia-intro-foot em{font-style:normal;color:var(--mia-gold)}
+
+/* 引导浮层：靠右下，让小镇留在中央，不堆卡片 */
+#miaGuide,#miaTrust{position:fixed;right:clamp(16px,3vw,44px);bottom:clamp(18px,4vh,54px);z-index:66;
+  width:min(468px,calc(100vw - 32px));max-height:min(80vh,760px);overflow-y:auto;overflow-x:hidden;
+  background:var(--mia-panel);border:1px solid var(--mia-line);border-radius:16px;
+  padding:26px 28px 24px;box-shadow:0 26px 80px rgba(0,0,0,.5);backdrop-filter:blur(16px);display:none}
+#miaGuide.show,#miaTrust.show{display:block}
+#miaTrust{z-index:72}
+.mia-behind{visibility:hidden!important}
+.mia-rise{animation:miaRise .32s cubic-bezier(.2,.7,.2,1) both}
+.mia-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.mia-steps{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+/* 施工单H·H-1（12-02）：步骤小横杠可点击回跳——命中区与视觉解耦（C-8 同条硬前提：不许只放大视觉）。
+ * 视觉条走 ::before 原尺寸（24×3，≤420 档 16×3 不变）；按钮本体透明 padding 撑命中：
+ * fine 档 min 24×24（WCAG 2.5.8），coarse 档见下方 pointer:coarse 块 min 44×44（WCAG 2.5.5 / Apple HIG）。
+ * 阈值真源 LAYOUT.ui.onboarding.hitDeskPx/hitTouchPx（selftest T26 H1 行按档位实测 min(w,h)）。 */
+.mia-step{appearance:none;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 14px;min-height:24px;min-width:24px}
+.mia-step::before{content:"";display:block;width:24px;height:3px;border-radius:2px;background:rgba(159,178,200,.24)}
+.mia-step.on::before{background:var(--mia-gold)}
+.mia-step.past::before{background:rgba(227,180,92,.42)}
+.mia-step:focus-visible{outline:2px solid var(--mia-gold);outline-offset:-2px;border-radius:6px}
+.mia-step-label{font-size:11.5px;letter-spacing:.14em;color:var(--mia-muted);margin-left:8px;white-space:nowrap}
+.mia-exit{background:none;border:none;color:var(--mia-muted);font-size:12.5px;font-family:inherit;cursor:pointer;padding:6px 2px;white-space:nowrap;flex:none}
+.mia-exit:hover{color:#fff}
+.mia-h{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif;
+  font-size:23px;font-weight:600;line-height:1.45;color:var(--mia-strong);letter-spacing:.03em;margin-bottom:12px}
+.mia-p{font-size:14.5px;line-height:1.85;color:var(--mia-silver)}
+.mia-p b{color:var(--mia-gold);font-weight:600}
+.mia-meta{font-size:12.5px;line-height:1.8;color:var(--mia-muted)}
+.mia-meta a{color:#a9c6e6;text-decoration:none;border-bottom:1px solid rgba(169,198,230,.35)}
+.mia-meta a:hover{color:var(--mia-gold)}
+.mia-rule{height:1px;background:var(--mia-line);margin:17px 0}
+.mia-excerpt{max-height:206px;overflow:auto;font-size:14px;line-height:1.9;color:var(--mia-silver);
+  white-space:pre-wrap;padding:2px 8px 2px 0;margin-top:10px}
+.mia-label{font-size:11px;letter-spacing:.16em;color:var(--mia-muted);margin-bottom:8px}
+.mia-facts{display:flex;border-top:1px solid var(--mia-line);border-bottom:1px solid var(--mia-line);margin:18px 0}
+.mia-fact{flex:1;min-width:0;padding:14px 8px 14px 0}
+.mia-fact + .mia-fact{border-left:1px solid var(--mia-line);padding-left:14px}
+.mia-fact b{display:block;font-size:21px;color:var(--mia-gold);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.mia-fact b.date{font-size:15px;line-height:1.5;white-space:nowrap;letter-spacing:-.01em}
+.mia-fact span{display:block;font-size:11.5px;color:var(--mia-muted);margin-top:4px;line-height:1.5}
+.mia-note{font-size:12.5px;line-height:1.8;color:var(--mia-muted);border-left:2px solid rgba(227,180,92,.55);
+  padding-left:11px;margin-top:14px}
+.mia-status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;padding:4px 11px;border-radius:20px;
+  border:1px solid var(--mia-line);color:var(--mia-silver);margin:2px 6px 2px 0}
+.mia-status i{width:7px;height:7px;border-radius:50%;background:#8b9bb0;flex:none}
+.mia-status.pending i{background:#8b9bb0}
+.mia-status.partial i{background:#e3b45c}
+.mia-status.verified i{background:#6fbf9a}
+.mia-status.unverified i{background:#d97a7a}
+.mia-status.partial{color:#e8c68c;border-color:rgba(227,180,92,.4)}
+.mia-status.verified{color:#a2d9bf;border-color:rgba(111,191,154,.35)}
+.mia-status.unverified{color:#e8a9a9;border-color:rgba(217,122,122,.35)}
+.mia-trust-row{padding:11px 0;border-bottom:1px solid var(--mia-line)}
+.mia-trust-row:last-child{border-bottom:none}
+.mia-trust-row .mia-label{margin-bottom:5px}
+.mia-list{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.85;color:var(--mia-silver)}
+.mia-list li{margin-bottom:4px}
+
+/* 方法卡期间：只留一条细步骤条，让现有 sheet 完整可用 */
+#miaRail{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:66;display:none;
+  align-items:center;gap:12px;max-width:calc(100vw - 24px);background:rgba(9,15,24,.95);
+  border:1px solid var(--mia-line);border-radius:24px;padding:8px 14px;font-size:12.5px;color:var(--mia-silver)}
+#miaRail.show{display:flex}
+#miaRail .mia-dot{width:7px;height:7px;border-radius:50%;background:var(--mia-gold);flex:none}
+#miaRail .mia-exit{margin-left:auto;white-space:nowrap}
+.mia-replay{border-color:rgba(227,180,92,.55)!important;color:#e8c98d!important}
+.mia-replay:hover{background:rgba(227,180,92,.12)!important;color:#fff!important}
+
+/* 开场时其余界面退后，小镇仍是主视觉；引导中收起次要卡片 */
+body.mia-intro-on .ui>*{opacity:.14;transition:opacity .3s}
+body.mia-intro-on .ui *{pointer-events:none!important}
+body.mia-guide-on .plan,body.mia-guide-on .hud,body.mia-guide-on .darkhint{opacity:0;pointer-events:none;transition:opacity .25s}
+
+@keyframes miaFade{from{opacity:0}to{opacity:1}}
+@keyframes miaRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media(max-width:700px){
+  /* 窄屏顶栏：品牌名让位给操作按钮，按钮换成两行而不是被压成竖排 */
+  .top{flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .top .spacer,.top .name{display:none}
+  .top .btn{white-space:nowrap;flex:none;min-height:40px;min-width:44px}
+  .hud{top:96px}
+  #miaIntro{background:linear-gradient(180deg,rgba(5,9,15,.97) 0%,rgba(5,9,15,.88) 58%,rgba(5,9,15,.32) 100%)}
+  .mia-intro-inner{width:100%;padding:0 26px}
+  .mia-title{font-size:34px}
+  .mia-lead{font-size:15px;margin:18px 0 28px}
+  .mia-intro-foot{left:26px;right:26px;bottom:20px}
+  #miaGuide,#miaTrust{right:12px;left:12px;bottom:12px;width:auto;max-height:76vh;padding:20px}
+  .top .mia-replay{font-size:11px;padding:6px 9px}
+}
+@media(max-width:420px){
+  .top .btn{font-size:11px;padding:6px 8px}
+  .mia-excerpt{max-height:120px}
+  .mia-top{gap:6px;flex-wrap:wrap}   /* H-1：≤420 档让「退出引导」钮换行，步骤点行拿到整行宽（5×44+间距=248 ≤ 卡内宽），5 点不再被挤折 */
+  .mia-step::before{width:16px}   /* H-1：≤420 视觉条原 16px 口径保留——只缩视觉，命中区不缩（min 见上） */
+  .mia-step-label{font-size:10.5px;margin-left:4px;flex-basis:100%}   /* H-1：≤420 档 5 点（命中 44×5+间距>卡宽）单行放全后，标签另起一行，不逼步骤点折行 */
+  #miaGuide .mia-actions{position:sticky;bottom:0;z-index:1;background:rgba(9,15,24,.97);padding:10px 0 2px;margin-top:14px}
+  .mia-title{font-size:29px}
+  .mia-p,.mia-excerpt{font-size:14px}
+  #miaGuide,#miaTrust{max-height:80vh;padding:18px 16px}
+  .mia-h{font-size:21px}
+  .mia-fact b{font-size:18px}
+  .mia-btn{padding:10px 16px}
+  #miaRail{font-size:11.5px;gap:8px;padding:7px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #miaIntro,#miaGuide,#miaTrust,#miaRail,.mia-rise,body.mia-intro-on .ui>*,body.mia-guide-on .plan,
+  body.mia-guide-on .hud,body.mia-guide-on .darkhint,.mia-btn{animation:none!important;transition:none!important}
+}
+
+/* Scene controls stay usable beside the product and its dismissible guide. */
+.provenance-hud{position:fixed;bottom:36px;left:16px;z-index:7;max-width:calc(100vw - 32px);padding:9px 12px;border:1px solid #d5cdbb;border-radius:8px;background:#f9f5eb;color:#354c42;font-size:14px;line-height:1.5;pointer-events:none}
+.world-controls{position:fixed;bottom:92px;left:16px;z-index:8;display:flex;gap:7px;flex-wrap:wrap;max-width:calc(100vw - 32px)}
+.world-controls .btn{min-height:44px;min-width:54px;font-size:14px}.world-controls [aria-pressed=true]{border-color:#d6b56b;color:#ffdd91}
+.world-day .top{background:#f9f5ebf5}.world-day .foot{color:#152e44}.world-day .sheet{background:#f9f5eb}
+/* 施工单M（12-03 队长令）：**收起状态的面板，其子孙不得拦截命中测试**。
+ * 实测归因（375×667 回执）：站3 被 #go 挡、站7 被 button.btn 挡，两件祖先链都是 …>#sBody>#sheet，而 **sheet开=false**
+ * ——面板基态虽有 opacity:0;pointer-events:none;visibility:hidden，但子件自设 pointer-events 会覆盖继承值，
+ * 而 opacity 压得住视觉、压不住命中，于是"看不见的按钮"吃掉站点列表的点击（用户表现为点了没反应，比遮挡更严重）。
+ * 上一轮按"sheet 常驻挡引导层"加的 body.sheet-open 规则与 observer 已撤销——那条假设被本回执推翻。 */
+.sheet:not(.show) *{pointer-events:none}
+@media(max-width:760px){.provenance-hud{bottom:40px;left:auto;right:8px;text-align:right;font-size:12px;max-width:calc(100vw - 16px)}.world-controls{left:8px}.world-controls .btn{padding:8px}/* 页脚行不再在竖屏隐藏（12-05 队长令）：它是信任信号，红线要求可见；改为右下对齐并与快照行叠成两行 */.foot{display:block;bottom:8px;left:auto;right:8px;text-align:right;max-width:calc(100vw - 16px)}}
+
+/* ══ 12-05 竖屏折叠芯片（队长令：底部空间不够，两行说明默认缩成右下角一行，点开看全文）══
+ * 折叠态一行读完两行的实质（快照日 · 条数 · 完整/部分核对 · 本机存储），所以"缩起来"不等于"点开才给"；
+ * 全文 span 常驻 DOM（现有自检「信任行文本一字不删」因此继续成立），展开只是补出完整时间戳与导出契约句。
+ * 芯片必须显式 pointer-events:auto——父级 provenance-hud 是 pointer-events:none 的信息行。 */
+#provChip{display:none;align-items:center;font:600 12px/1.4 inherit;color:inherit;background:transparent;border:0;padding:2px 0;pointer-events:auto;text-decoration:underline dotted;text-underline-offset:3px}
+/* 不能写 #provFull{display:block}——它会覆盖 [hidden] 的 UA 样式，导致"折叠"只改了属性、视觉上全文还在（12-05 实测快照行高 69px 暴露）。 */
+#provFull[hidden]{display:none}
+body.prov-folded .foot{display:none}
+@media(max-width:760px){
+  /* 折叠：右下角只留一行芯片（页脚行同时隐藏，实质已在芯片里）。
+     展开：全文**改挂右上角**——12-05 真机照片实证右下角是"芯片×全文×页脚×主控条"四块挤一个角，
+     让位让不开（主控条顶 696 / 导览条底 688 之间没有余量）；右上角是空白区，且不动任何现有 bottom 锚点。
+     浮层必须 pointer-events:auto（父级 hud 是 pointer-events:none 的信息行），否则长文无法滚动。 */
+  .provenance-hud{bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+  body.prov-open .foot{bottom:40px}   /* 芯片 8–31px 带之上，页脚不再与芯片同锚 */
+  /* 竖屏提示条改挂顶部（12-05 实测：bottom:26px 的 toast 落在 780–830，与右下芯片 808–831 压字；
+     底部各带之间没有能塞下 50px toast 的空档，所以让位无解，改位置） */
+  .toast{top:64px;bottom:auto}
+  .provenance-hud.prov-open #provFull{position:fixed;top:120px;right:8px;left:auto;bottom:auto;z-index:12;pointer-events:auto;
+    background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;margin:0;
+    max-width:min(360px,calc(100vw - 16px));max-height:38vh;overflow:auto;box-shadow:var(--panel-shadow);white-space:normal}
+}
+
+@media(max-width:760px){
+ /* M-13：KPI 列已收进顶栏菜单（display:none 折叠），这里不再需要窄屏整列隐藏；plan 保留可用 */
+ .top{flex-wrap:wrap;gap:6px;padding:8px}.top .btn{flex:0 0 auto;min-height:44px;font-size:13px;padding:8px 10px;white-space:nowrap}
+ /* M-14：窄屏让位导览条/控制条；旧「固定 max-height+容器 overflow」是截断病根，改由 .dh-body 独立滚动承接 */
+ .darkhint{left:8px;bottom:150px;width:min(322px,calc(100vw - 16px));max-height:min(42vh,300px)}
+ .provenance-hud{white-space:normal;overflow-wrap:anywhere}.plan{max-width:calc(100vw - 16px)}
+}
+
+/* Shared style for the island, reading panels and learning tools. */
+:root{
+  --paper:#f9f5eb;
+  --paper-soft:#f2eee3;
+  --ink:#233b33;
+  --ink-muted:#56675d;
+  --forest:#294a3f;
+  --brass:#845b23;
+  --edge:#d5cdbb;
+  --panel-shadow:0 18px 55px #172d2929;
+}
+body{color:var(--ink)}
+.top,.world-day .top{background:var(--paper);border-bottom:1px solid var(--edge);gap:8px}
+.top .name small,.badge{color:var(--ink-muted)}
+.badge b{color:var(--ink)}
+.btn,.tab,.scale button{font-family:inherit}
+.btn:hover,.scale button:hover{background:#e8e4d7;color:var(--ink)}
+.btn.on,.btn.pri,.tab.on{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.btn.pri:hover{background:#365e50;color:var(--paper)}
+.sheet,.world-day .sheet,.cy-assistant-panel,.cy-l2-panel,#miaGuide,#miaTrust{
+  background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:18px;box-shadow:var(--panel-shadow)
+}
+.sheet .h,.plan h4,.cy-assistant-head h3,.cy-l2-head h3,.mia-h{
+  font-family:"Songti SC",STSong,SimSun,serif;color:var(--ink)
+}
+.sheet .x:hover,.cy-assistant-x:hover,.cy-l2-x:hover{color:var(--forest)}
+#miaGuide,#miaTrust,#miaRail{
+  --mia-strong:var(--ink);--mia-silver:var(--ink);--mia-muted:var(--ink-muted);
+  --mia-gold:var(--brass);--mia-line:var(--edge)
+}
+#miaRail{background:var(--paper)}
+:is(#miaGuide,#miaTrust) .mia-btn{background:var(--paper-soft);color:var(--ink)}
+:is(#miaGuide,#miaTrust) .mia-btn.primary{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+#miaGuide .mia-actions{background:var(--paper)}
+#miaGuide .mia-exit:hover,#miaTrust .mia-exit:hover,#miaRail .mia-exit:hover,.mia-meta a{color:var(--forest)}
+#miaTrust .mia-status.partial{color:var(--brass)}
+#miaTrust .mia-status.verified{color:#356447}
+#miaTrust .mia-status.unverified{color:#873c39}
+.top .mia-replay{border-color:var(--edge)!important;color:var(--brass)!important}
+.top .mia-replay:hover{background:var(--paper-soft)!important;color:var(--ink)!important}
+.world-controls{bottom:77px;padding:5px;gap:4px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;box-shadow:var(--panel-shadow)}
+.world-controls .btn{background:transparent;border-color:transparent;color:var(--ink-muted);font-size:12px}
+.world-controls [aria-pressed=true]{background:#e3e8dc;color:var(--forest);border-color:#cfd7c8}
+.provenance-hud{background:var(--paper);border-color:var(--edge);color:var(--ink-muted);font-size:12px}
+/* 施工单F·F-3b（12-01 队长令：底部「离线内容快照…」条去背景去边框，屏幕底部少一条实心长条）：
+ * 纯文字信任行——可读性靠字重 ≥600 + text-shadow（不靠色块）；夜间场景浅字深投影、白昼模式深字浅投影。
+ * padding 由 9px 12px 收为 4px 0：色块壳没了，行盒不再需要为底留边距；行与上方环境条的净距由此实测
+ * （selftest T22·F3b 打印 rect/相交/相邻中心距，硬前提口径 = Apple HIG spacing-as-important + WCAG 2.5.8 24px，
+ * 方法论 §D1/D2）。红线：本段不得 display:none / visibility:hidden / font-size:0 藏文本——文本本体永不删除。 */
+body.snapshot-chromeless .provenance-hud{background:transparent;border-color:transparent;box-shadow:none;padding:4px 0;font-weight:600;color:#e9e2cf;text-shadow:0 1px 3px rgba(4,8,14,.9),0 0 8px rgba(4,8,14,.55)}
+body.snapshot-chromeless.world-day .provenance-hud{color:#354c42;text-shadow:0 1px 3px rgba(249,245,235,.95),0 0 6px rgba(249,245,235,.7)}
+button:focus-visible,a:focus-visible{outline:2px solid #54766a;outline-offset:2px}
+@media(max-width:760px){
+  .top{gap:4px}.top .btn{padding:7px 9px;font-size:12px}
+  .world-controls{bottom:92px}
+}
+
+/* ══════════════ M-11 移动端触控适配（2026-11-29）══════════════
+   导览控制条 / tap 吸附确认卡 / 粗指针热区。节点由 src/camera.js 运行时创建，不改页面壳。 */
+#tourBar{position:fixed;left:50%;transform:translateX(-50%);bottom:118px;z-index:9;display:none;align-items:center;gap:8px;
+  background:var(--paper,#f9f5eb);border:1px solid var(--edge,#d5cdbb);border-radius:14px;padding:8px 12px;
+  box-shadow:var(--panel-shadow,0 12px 32px rgba(0,0,0,.18))}
+#tourBar.show{display:flex}
+/* 施工单F·F-1：阅读层在场让位时，「已暂停 · 第 N/8 站」状态条必须仍可见——它是对用户的让位承诺
+ * （12-01 队长 17:19 截图里条带与详情卡本就同屏）。仅让位态抬到详情卡/拍照预览之上（z40/41→46），
+ * 助手全屏层（z55）不受影响；非让位态层级秩序原样不动。 */
+#tourBar.tour-yield{z-index:46}
+/* 施工单F·F-3c（12-01 队长令）：行进相位（walk/jump/ride）导览条降噪——opacity 由 camera.js 按
+ * LAYOUT.ui.tourBar.travelOpacity 写 inline（数值真源在 LAYOUT，不在此写死），本段只负责隐边框去投影；
+ * 到站（dwell）/暂停由 sync() 撤 class 恢复实心。可点性红线：本段不得出现 display/visibility/pointer-events
+ * ——「变淡 ≠ 点不动」，四钮 elementFromPoint 命中由 selftest T21·F3c 逐钮实测（A22 藏入口断言同链）。 */
+#tourBar.travel-ghost{border-color:transparent;box-shadow:none}
+#tourStatus{font-size:12px;color:var(--ink-muted,#56675d);white-space:nowrap;margin-right:2px}
+/* T-5（11-30 施工单）行进文字提醒：复用 tourBar 既有条带（不新增抢位常驻层；≤700px 走 F-8 互斥既有避让清单） */
+#travelHint{font-size:12px;color:#8a5a00;background:#fdf3d7;border:1px solid #eccf8a;border-radius:10px;padding:3px 9px;white-space:nowrap}
+#travelHint[hidden]{display:none}
+#snapCard{position:fixed;left:50%;transform:translateX(-50%);bottom:176px;z-index:64;display:flex;align-items:center;gap:10px;
+  max-width:calc(100vw - 24px);background:var(--paper,#f9f5eb);border:1px solid var(--edge,#d5cdbb);border-radius:14px;
+  padding:10px 14px;font-size:13px;color:var(--ink,#233b33);box-shadow:var(--panel-shadow,0 12px 32px rgba(0,0,0,.18))}
+#snapCard .sc-q{overflow-wrap:anywhere}
+/* 触控热区 ≥44px（Apple HIG；WCAG 2.5.8 AA 下限 24）：只扩 padding/min 尺寸，视觉风格不变 */
+@media(pointer:coarse){
+  .top .btn{min-height:44px}
+  .tab{min-height:44px;display:inline-flex;align-items:center}
+  .scale button{min-height:44px}
+  .sheet .row .btn{min-height:44px}
+  .sheet .x{min-width:44px;min-height:44px;padding:12px;top:6px;right:6px}
+  .task{padding:12px 14px}
+  .world-controls .btn{min-height:44px;min-width:44px}
+  #tourBar .btn{min-height:44px;min-width:44px}
+  .dh-x{min-width:44px;min-height:44px}
+  .mia-x{min-width:44px;min-height:44px}
+  /* 施工单D·D07/D08（12-01 复扫存活：8 个 .stopbtn 全 242×30；卡态 #hintGo 290×32）：
+   * coarse 档补齐这两处漏网热区（WCAG 2.5.5 / Apple HIG 44pt；只加 min-height，视觉与结构不动）。
+   * 站点列表转双列网格：44px 热区 ×8 行在 360×640 会把尾部条目顶出视口（T19 出屏红）——
+   * 双列 4 行 ×44=188 让「全部条目既 ≥44px 又整体在视口内」同时成立，顺序仍按行左→右。 */
+  #stopList .stopbtn{min-height:44px}
+  .darkhint .btn{min-height:44px}
+  #stopList{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  /* 施工单H·H-1：触摸档步骤点命中区 ≥44×44（WCAG 2.5.5；透明 padding 撑，视觉条不放大——A28·⑦/T26 H1 实测） */
+  .mia-step{min-height:44px;min-width:44px;padding:20px 14px}
+}
+@media(max-width:520px){
+  #tourBar{left:8px;right:8px;transform:none;justify-content:center;flex-wrap:wrap;bottom:156px}
+  #snapCard{left:8px;right:8px;transform:none;justify-content:center;bottom:174px}
+  /* 11-29 真机截图复核：导览条两行高度会压住空状态提示的按钮，提示整体上移让位。
+     M-14：旧版这里写死 max-height:132px 是「正文被裁」的直接病根——改为 vh 自适应 + 正文区滚动（见 .dh-body）。 */
+  .darkhint{bottom:238px;max-height:min(42vh,300px)}
+}
+
+
+.scene-settings{position:relative}
+.scene-settings summary{min-height:44px;display:grid;place-items:center;padding:0 10px;cursor:pointer;font-size:13px;color:var(--ink)}
+/* 施工单D·D01（12-01，5/5 画像含桌面复现）：旧右锚（right:0 + width:max-content）把整块弹层甩到触发件左侧
+ * 282–330px——昼间 x=−145/−177 整体出屏点不到。改左锚贴触发件（Material menu「贴锚 + 不溢出视口」口径），
+ * 残余越界由 src/ui.js layoutSceneSettings 按实测矩形夹回（左右各留 8px）。达成证据 = selftest T21。 */
+.scene-settings-body{position:absolute;bottom:calc(100% + 8px);left:0;display:flex;width:max-content;max-width:calc(100vw - 24px);flex-wrap:wrap;gap:4px;padding:6px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;box-shadow:var(--panel-shadow)}
+.mia-original summary{cursor:pointer;font-size:13px;color:var(--forest);margin-top:8px}
+/* ── M-12 石碑式百科名牌（landmarkNotes，与知乎内容卡分开呈现）── */
+#landmarkPlate{position:fixed;display:none;transform:translate(-50%,0);cursor:pointer;   /* F-3a（施工单F·12-01）：垂直锚点=顶栏底边+LAYOUT.ui.plate.gap，顶边锚定（translate 不再抬 -100%）；D2-1 水平居中保留 */
+  background:linear-gradient(#1c2733,#141c26);border:1px solid #c1a16b;border-radius:6px;padding:8px 14px;
+  color:#e9e2cf;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.45);max-width:320px;z-index:22}
+#landmarkPlate.show{display:block}
+#landmarkPlate:not(.vis){visibility:hidden}
+#landmarkPlate .lm-kind{background:#c1a16b;color:#141c26;border-radius:3px;padding:1px 6px;font-size:11px;margin-right:6px;font-weight:700}
+#landmarkPlate .lm-key{color:#9fb3c8;margin-left:8px}
+#landmarkPlate .lm-hint{display:block;color:#c4cfda;font-size:12px;margin-top:4px}
+#lmDetail{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,8,14,.55);z-index:40}
+#lmDetail.show{display:flex}
+#lmDetail .lmd-card{max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box;max-width:560px;margin:0 16px;background:#101823;border:1px solid #c1a16b;border-radius:10px;padding:18px 20px;color:#dbe4ee}
+#lmDetail .lmd-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#lmDetail .lmd-head b{flex:1}
+#lmDetail p{font-size:14px;line-height:1.7;color:#c7d3e0}
+#lmDetail .lmd-src{margin-top:12px;font-size:12px;color:#8fa2b7}
+#lmDetail .lmd-src a{color:#e8c67a}
+/* 施工单F·F-1 拍照预览层（阅读层之一：在场即让位导览，见 src/ui.js [F1:yield] 与 camera.js TOUR.yieldWatch）。
+ * 瞬时浮层：只增「预览→确认保存」一步，保存/关闭两个出口都在卡内可点，原「拍照」入口与产物口径不变。 */
+#photoPreview{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,8,14,.62);z-index:41}
+#photoPreview.show{display:flex}
+#photoPreview .pp-card{max-width:min(720px,92vw);max-height:88vh;display:flex;flex-direction:column;gap:10px;
+  background:var(--paper,#f9f5eb);border:1px solid var(--edge,#d5cdbb);border-radius:14px;padding:14px 16px;box-shadow:var(--panel-shadow,0 18px 55px #172d2929)}
+#photoPreview .pp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#photoPreview .pp-head b{font-size:14px;color:var(--ink,#233b33)}
+#photoPreview img{width:100%;height:auto;max-height:56vh;object-fit:contain;border-radius:8px;border:1px solid var(--edge,#d5cdbb)}
+#photoPreview .pp-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink-muted,#56675d)}
+@media(pointer:coarse){#photoPreview .pp-head .btn,#photoPreview .pp-foot .btn{min-height:44px;min-width:44px}}
+
+/* ── M-14 可玩性优先（11-30）：引导层 ✕ + 模型加载状态条 ──
+ * .mia-x：开场引导（全屏遮挡层）的可见强制关闭，点一下彻底退出，不自动回归。
+ * #assetStatus：GLB 按需加载的进度与「取不到→回退程序化形体」的可见降级提示（不许静默留白）。
+ * 表现层纪律：两件都只影响界面，不碰任何计算与判据。 */
+.mia-x{position:absolute;top:18px;right:20px;z-index:2;min-width:38px;min-height:38px;border-radius:10px;
+  border:1px solid rgba(154,178,208,.35);background:rgba(12,20,31,.55);color:#cbd5e2;font-size:17px;
+  line-height:1;cursor:pointer;padding:6px 10px}
+.mia-x:hover{border-color:var(--mia-gold);color:#fff}
+#assetStatus{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:9;display:none;
+  max-width:min(520px,calc(100vw - 24px));padding:7px 14px;border-radius:999px;font-size:12px;line-height:1.5;
+  background:rgba(249,245,235,.94);border:1px solid #d5cdbb;color:#42564c;
+  box-shadow:var(--panel-shadow,0 6px 18px rgba(0,0,0,.14));text-align:center;overscroll-behavior:contain;
+  pointer-events:none /* 施工单E·E-3（12-01 T19 补牙后 360 首红，blocker=#assetStatus@90,443→270,513）：
+    模型加载状态条是纯信息层（无按钮无链接），却 fixed 居中 z9 悬在站点列表上方吃命中——
+    「建筑模型加载中 0/8」期间第 5/7 站看得见点不到（评委首屏真会撞见）。改穿透，信息仍在位。 */}
+#assetStatus.show{display:block}
+#assetStatus.warn{border-color:#c1a16b;color:#845b23}
+
+/* F-7（11-30 假绿灯纠偏）：≤420px 顶栏单行落进真实渲染——
+ * 全局 .top 的 gap 被主题段收口为 8px，与 LAYOUT.ui.topbar.gap=4 脱节（估算 347 vs 实测 385.6 的差值主源之一）。
+ * 此段置于文件末尾压过主题段：窄屏档严格按 LAYOUT 真源渲染（gap 3 / sidePad 10 / fontPx 11 / padX 7，
+ * 施工单D·D05：360px 实测钮组止于 352.5 > 可用右缘 350 → gap 4→3、padX 8→7 收紧一档），
+ * 达成证据不再是估算而是 selftest T18·① 的 getBoundingClientRect 真矩形 + 真机截图。 */
+@media(max-width:420px){
+  .top{gap:3px;padding:8px 10px}
+  .top .btn{font-size:11px;padding:6px 7px;min-height:44px;min-width:44px}
+}
+
+/* F-8（11-30 负责人线上截图实证）窄屏浮层互斥条带：
+ * 引导卡与「今日路线」面板同时在场时，卡片收为一行（标题省略 + 「去练第一条」+ ✕ 恒可见可点），
+ * 面板由 syncOverlayExclusion（src/ui.js）顶到条带下方并限高——top/left/right/maxHeight 均为按
+ * 真实渲染矩形写入的 inline 值，本段只管条带外观与触控热区，不锁像素结果。
+ * 达成证据 = selftest T19（getBoundingClientRect 真矩形 + elementFromPoint 可点命中），非本段估算。 */
+.darkhint.dh-strip{left:8px;right:8px;bottom:auto;width:auto;
+  flex-direction:row;align-items:center;gap:10px;padding:8px 10px;max-height:none;overflow:hidden}
+.darkhint.dh-strip .dh-head{flex:1 1 auto;min-width:0;margin-bottom:0}
+.darkhint.dh-strip .dh-head b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.darkhint.dh-strip .dh-body{display:none}
+.darkhint.dh-strip .btn{margin-top:0;flex:none;white-space:nowrap;min-height:44px}
+.darkhint.dh-strip .dh-x{flex:none;min-width:44px;min-height:44px}
+
+/* ══════════════ 施工单D · 界面收口（2026-12-01，fix/ui-dense-collapse）══════════════
+ * 判据源全部在 LAYOUT.ui（planCollapse / landscape / hudChromeless / topbar，src/world.js）；
+ * 达成证据在浏览器：selftest T21（遮挡/出屏/编号/命中区）+ T22（收起一键/横屏/去边框间距/暂停/reduce）。
+ * 红线：本段不得删任何入口（A22⑤ 七入口常驻）、不得把信任信号行（provenance-hud）折叠进任何面板。 */
+
+/* D04（首访底部三行叠字，P1–P4 肉眼实锤 13,552–15,004px²）：
+ * 引导全屏层在场时，其下方常驻的出处条与环境条既点不到又透印叠字——临时让位（display:none）。
+ * 这不是收信任信号：引导层自身的脚注写明「真实内容与出处 · 零后端零登录」，引导结束即恢复常驻。 */
+body.mia-intro-on .provenance-hud,body.mia-intro-on .world-controls{display:none}
+
+/* C-9（横屏档一键起线）：landscape-tour 由 src/ui.js syncLandscapeRegime 按 LAYOUT.ui.landscape 判定挂 body；
+ * 该档下 .plan 默认收起（inline 态由 expandPlan/collapsePlan 覆盖，不用 !important 保二次展开），
+ * 次级「选站」入口仅该档可见——入口只增不减。 */
+#btnPlanStops{display:none}
+/* 施工单D·C-9：次级「选站」入口——只活在该档（.ui 直接子级，fixed 右下贴导览条位）；
+ * 不进 .top，顶栏 5 钮预算与 T18 分母零扰动；disposeBar 拆条带也不牵连它（不挂在条带内）。 */
+body.landscape-tour #btnPlanStops{display:inline-flex;align-items:center;position:fixed;right:12px;bottom:12px;z-index:10;min-height:44px;min-width:44px}
+body.landscape-tour .plan{display:none}
+/* 施工单E·E-1（12-01）：横屏高度预算收掉面板纯装饰标题行（h4 非入口，「今日路线」四字已在顶栏钮上）——
+ * 900×420 实测面板可用高 ≈267，h4+margin ≈29 会把第 4 行站点（44px 热区，D07 不可缩）挤过 overflow 裁断线，
+ * 中心点落到面板盒外被 canvas 接走（T19 牙齿新红 / T20 入口红的几何根因）。入口分母零扰动。 */
+body.landscape-tour .plan h4{display:none}
+/* 施工单E·E-1（12-01，844×390 T20 实测「站点列表←#tourBar」）：横屏选站态整层 .ui 抬到导览条之上（z5→10）——
+ * 390 高下条带顶边 y190 与面板限高地板 140 天然相交，旧口径把首行站点压进条带（不可点）。选站是瞬时浮层，
+ * 导览条右侧被其遮住的仅「下一站」一钮（暂停/上一站在条带左半，C5/D02 断言的钮实测均在面板左侧之外）；
+ * 方法卡 .sheet（z20）与助手层（z55）仍在 .ui 之上，互斥次序不破坏。 */
+body.landscape-tour .ui{z-index:10}
+/* 出处折叠菜单同因：62vh 在 390 高下把「学习数据 · 完整出处面板」钮裁出盒外（btnData←#c）。
+ * 横屏档按真实可视高收 max-height，菜单内部本有 overflow:auto，入口不再被裁。 */
+body.landscape-tour .menu{max-height:calc(100vh - 96px)}
+@media(max-width:520px){
+  /* 施工单E·E-1 补牙后 360 新暴露（T19 牙齿报 站7/8←#c：第 4 行 44px 热区被 overflow 裁出面板盒外、中心穿到 canvas）：
+   * 360×640 在「条带(60)+h4(29)+movepick 换行(≈118)+st-head(27)」叠加后盒底 < 末行中心点。
+   * 与横屏 E-1 同口径——窄屏档同样收掉装饰性 h4 标题行（入口分母零扰动：移动钮/8 条站点全保留；F-5 后起线入口即站点 1）。 */
+  .plan h4{display:none}
+}
+
+/* C-8（去背景/去边框降噪，body.chromeless = LAYOUT.ui.hudChromeless.enabled）：
+ * 顶栏钮与环境条**钮级**去描边去实心底（环境条容器保留淡底：钮直接压在 3D 场景上对比度不可读，
+ * 「降噪」修的是钮间五层卡片感，不是将文字悬空）；选中态改「字重 700 + 下划线」表达，
+ * 不依赖色觉（HIG Accessibility）。硬前提由两段共同成立：
+ *   ① 命中区不缩：min-height/min-width 走 coarse 档 44（上方既有块），透明 padding 撑住；
+ *   ② 相邻中心距：≤420 档 gap 4→3 + padX 8→7 与 LAYOUT.ui.topbar 同数——360px 实测中心距仍 ≥24px、顶栏钮 ≥44px。 */
+body.chromeless .top .btn,
+body.chromeless .world-controls .btn,
+body.chromeless .scene-settings-body .btn{border-color:transparent;background:transparent;transition:none}
+/* C-8 防插补尾（先红根因，见 template body.chromeless 注释）：.btn 全局 transition:.15s 在「首帧带底 → 挂 class」
+ * 的提交顺序下会让 getComputedStyle 量到过渡起点值（verify 环境 selftest 与过渡同帧）。chromeless 档直接关钮级
+ * 过渡：去边框是稳态表达，不需要 150ms 的色块残留；hover 反馈仍即时生效。 */
+body.chromeless .top .btn.on,body.chromeless .top .btn.pri{background:transparent;color:var(--ink);font-weight:700;
+  text-decoration:underline;text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:5px}
+body.chromeless .world-controls [aria-pressed=true],body.chromeless .scene-settings-body [aria-pressed=true]{
+  background:transparent;color:var(--forest);font-weight:700;text-decoration:underline;
+  text-decoration-color:var(--brass);text-decoration-thickness:2px;text-underline-offset:5px;border-color:transparent}
+body.chromeless .top .btn:hover,body.chromeless .world-controls .btn:hover{background:rgba(41,74,63,.08)}
+/* 「重看演示」原带 !important 强调描边（主题段），chromeless 下同口径收边；色只做强调、不承载信息 */
+body.chromeless .top .mia-replay{border-color:transparent!important;background:transparent!important}
+@media (orientation:landscape) and (max-height:500px){
+  #miaIntro.show{flex-direction:column;align-items:flex-start;justify-content:safe center;overflow:auto;padding:28px 0 14px}
+  .mia-intro-inner{width:min(620px,85vw)}
+  .mia-rule-mark{margin-bottom:12px}
+  .mia-kicker{margin-bottom:8px}
+  .mia-title{font-size:clamp(27px,7vh,36px)}
+  .mia-lead{margin:10px 0 14px;font-size:14px;line-height:1.55}
+  .mia-intro-foot{position:static;margin:10px clamp(28px,7vw,108px) 0;font-size:11px}
+  body.mia-intro-on #tourBar,body.mia-intro-on #tourModePick{visibility:hidden}
+}
+body.mia-intro-on #assetStatus.show{display:none}

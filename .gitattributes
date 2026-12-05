@@ -1,0 +1,8 @@
+# 行尾统一：源码与数据一律 LF，保证逐字节等价验证在任何人机器上成立
+* text=auto eol=lf
+*.json eol=lf
+*.js eol=lf
+*.mjs eol=lf
+*.css eol=lf
+*.html eol=lf
+*.md eol=lf

@@ -1,0 +1,9 @@
+{
+  "id": "learn-kernel",
+  "name": "学习内核 Learn Kernel",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "笔墨流心的核心调度层：统一信号总线、SM-2复习调度、掌握度写回、跨插件数据契约。修复各插件时间字段不统一（ts/date/createdAt）和 saveAll 覆盖问题。",
+  "author": "inkkeep-team",
+  "isDesktopOnly": true
+}

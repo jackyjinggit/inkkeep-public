@@ -1,0 +1,10 @@
+{
+  "id": "inkkeep",
+  "name": "笔墨流心 Inkkeep",
+  "version": "0.1.0",
+  "minAppVersion": "1.4.0",
+  "description": "学习宫殿：将 Markdown 知识点映射到 3D 场景，支持间隔复习与学习统计。",
+  "author": "inkkeep-team",
+  "authorUrl": "https://naughty-chicken-d3ftih1x13c58251-1459612981.tcloudbaseapp.com",
+  "isDesktopOnly": false
+}

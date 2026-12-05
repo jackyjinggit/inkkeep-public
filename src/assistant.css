@@ -1,0 +1,31 @@
+/* 学习助手内容条目页（施工单H·H-2，12-02）：对话控件（form/input/prompts/msg）整体退役，
+   条目卡复用 ui.css 的 .task 全局样式（迁移≠改样式，元数据行 D09 ≥11px 口径原样保留）。 */
+.cy-assistant-overlay{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:flex-end;
+  background:rgba(3,7,12,.58);backdrop-filter:blur(5px);padding:20px}
+.cy-assistant-overlay.show{display:flex}
+.cy-assistant-panel{width:min(460px,96vw);height:min(720px,88vh);display:flex;flex-direction:column;
+  background:#f9f5eb;border:1px solid #d5cdbb;border-radius:18px;box-shadow:var(--panel-shadow);padding:18px}
+.cy-assistant-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.cy-assistant-kicker{font-size:10px;letter-spacing:.18em;color:#56675d}
+.cy-assistant-head h3{margin:4px 0 0;font-size:20px;color:#233b33}
+.cy-assistant-x{background:none;border:none;color:#56675d;font-size:22px;cursor:pointer;line-height:1}
+.cy-assistant-x:hover{color:#233b33}
+.cy-assistant-note{margin:10px 0 12px;font-size:11px;color:#56675d;line-height:1.6}
+.cy-assistant-items{flex:1;min-height:120px;overflow:auto;padding:2px 2px 8px}
+.cy-group-head{font-size:11px;letter-spacing:.12em;color:#56675d;font-weight:600;margin:8px 0 7px}
+.cy-stopitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;
+  font-size:12.5px;line-height:1.45;color:#233b33;background:#efe9db;border:1px solid #ded6c6;border-radius:9px;padding:9px 10px;margin-bottom:7px}
+.cy-stopitem:hover{border-color:#54766a}
+.cy-stopitem span{flex:1}
+.cy-stopitem em{font-style:normal;flex:none;font-size:11px;color:#56675d}
+.cy-assistant-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:18px}
+.cy-assistant-status{font-size:10.5px;line-height:1.5;color:#356447}
+.cy-assistant-status.bad{color:#ef7b7b}
+@media(pointer:coarse){.cy-stopitem{min-height:44px}}
+@media(max-width:600px){.cy-assistant-overlay{padding:8px}.cy-assistant-panel{width:100%;height:92vh;padding:14px}}
+@media(max-width:900px){.top .name small{display:none}.top .badge{display:none}}
+/* 施工单E·E-3（D05 至今未修的根因，12-01 实测）：本段原 ≤900 全档覆盖 .top 的 gap/padding 与 .btn padding，
+ * 且构建拼接顺序 assistant.css 在 ui.css 之后——ui.css F-7/D05 的 ≤420 单行档收紧（gap:3/padX:7，与
+ * LAYOUT.ui.topbar 同数）被它无声压回 gap:8/padX:9：360px 五钮合计 368.5 > 360，第 5 钮（重看演示）
+ * 折第二行（T18 红「top 聚类 2 行」）。改名/收纳都不需要——入口与文案零扰动，只是把覆盖档限收回 421–900。 */
+@media(min-width:421px) and (max-width:900px){.top{gap:8px;padding:10px 12px}.top .btn{padding:6px 9px}}

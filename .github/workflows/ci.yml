@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # 分支起点闸：把 12-02(#58) 与 12-03(#69) 两次"分支起点选错导致不该上的东西进主干"钉成 CI 第一道。
+      # 放在最前面：范围不干净就没必要再花时间构建。标题经 env 传入，不做 shell 插值，避免注入。
+      - name: Branch scope gate (linear, single author, title matches diff)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          node tools/pr_hygiene.mjs --base "origin/${BASE_REF}"
+      - name: Pin reproducible build clock
+        run: printf 'INKKEEP_BUILD_TIME=%s\n' "$(node -p "require('./data/raw/provenance.json').fetchedAt")" >> "$GITHUB_ENV"
+      - name: Build data and fixtures
+        run: |
+          node build_data.mjs
+          node scripts/make_fixtures.mjs
+      - name: Build web artifact
+        run: node build_web.mjs
+      - name: Verify generated artifacts are reproducible
+        run: |
+          node build_data.mjs
+          node scripts/make_fixtures.mjs
+          node build_web.mjs
+          git diff --exit-code -- data scripts/fixtures web/index.html
+      - name: Unit tests
+        run: node --test tests/*.test.js
+      - name: Smoke gates
+        run: node scripts/smoke.mjs
+      - name: Browser selftest
+        run: node tools/verify_browser.mjs
+      - name: Release check
+        run: node scripts/release/check.mjs
+      - name: Repository scan
+        run: node tools/repo_scan.mjs
+      - name: Build integrity
+        run: |
+          node tools/verify_build.mjs
+          node tools/verify_split.mjs

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>漫游模式 · 笔墨流心</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0a0a; overflow:hidden; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+#canvas { display:block; }
+
+#ui { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+
+#topbar {
+  position:absolute; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 24px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+}
+#topbar .title { color:#fff; font-size:1rem; font-weight:600; letter-spacing:.08em; }
+#topbar .back {
+  color:#666; font-size:.85rem; cursor:pointer; pointer-events:all;
+  text-decoration:none; transition:color .2s;
+}
+#topbar .back:hover { color:#ccc; }
+
+#hint {
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:20px; padding:.5rem 1.2rem;
+  color:#666; font-size:.8rem; letter-spacing:.06em;
+  backdrop-filter:blur(6px);
+}
+
+/* knowledge card */
+#card {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) scale(.92);
+  width:min(420px,88vw);
+  background:#111; border:1px solid #2a2a2a;
+  border-radius:14px; padding:1.8rem;
+  opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s;
+  backdrop-filter:blur(12px);
+}
+#card.show { opacity:1; pointer-events:all; transform:translate(-50%,-50%) scale(1); }
+#card .tag {
+  font-size:.7rem; letter-spacing:.12em; color:#555;
+  text-transform:uppercase; margin-bottom:.6rem;
+}
+#card .name { font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:.5rem; }
+#card .desc { font-size:.88rem; color:#888; line-height:1.7; margin-bottom:1.2rem; }
+#card .points { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.4rem; }
+#card .point {
+  background:#1a1a1a; border:1px solid #2a2a2a;
+  border-radius:6px; padding:.3rem .7rem;
+  font-size:.78rem; color:#ccc; cursor:pointer; pointer-events:all;
+  transition:background .15s, border-color .15s;
+}
+#card .point:hover { background:#222; border-color:#3a3a3a; }
+#card .actions { display:flex; gap:.8rem; }
+#card .btn {
+  flex:1; padding:.7rem; border-radius:8px;
+  font-size:.85rem; font-weight:600; cursor:pointer; pointer-events:all;
+  border:none; transition:background .15s;
+}
+#card .btn-primary { background:#e8e8e0; color:#111; }
+#card .btn-primary:hover { background:#fff; }
+#card .btn-secondary { background:#1c1c1c; color:#888; border:1px solid #2a2a2a; }
+#card .btn-secondary:hover { background:#222; }
+#card .close {
+  position:absolute; top:1rem; right:1rem;
+  background:none; border:none; color:#444;
+  font-size:1.1rem; cursor:pointer; pointer-events:all;
+  transition:color .15s;
+}
+#card .close:hover { color:#aaa; }
+
+/* npc bubble */
+#npc {
+  position:absolute; bottom:70px; right:24px;
+  display:flex; align-items:flex-end; gap:.6rem;
+}
+#npc .avatar {
+  width:44px; height:44px; background:#1a1a1a;
+  border:1px solid #2a2a2a; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; flex-shrink:0;
+}
+#npc .bubble {
+  background:#141414; border:1px solid #242424;
+  border-radius:12px 12px 2px 12px;
+  padding:.6rem .9rem; max-width:200px;
+  font-size:.78rem; color:#666; line-height:1.5;
+}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<div id="ui">
+  <div id="topbar">
+    <a class="back" href="index.html">← 返回</a>
+    <span class="title">漫游模式</span>
+    <span style="width:60px"></span>
+  </div>
+
+  <div id="card">
+    <button class="close" id="closeCard" aria-label="关闭">关闭</button>
+    <div class="tag" id="cardTag">知识殿堂</div>
+    <div class="name" id="cardName"></div>
+    <div class="desc" id="cardDesc"></div>
+    <div class="points" id="cardPoints"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnTrain">进入训练</button>
+      <button class="btn btn-secondary" id="btnClose">稍后复习</button>
+    </div>
+  </div>
+
+  <div id="npc">
+    <div class="bubble" id="npcText">点击建筑进入知识空间</div>
+    <div class="avatar" aria-label="看山向导">看山</div>
+  </div>
+
+  <div id="hint">鼠标拖动旋转 · 滚轮缩放 · 点击建筑交互</div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+// ── data ──────────────────────────────────────────────────────────
+const BUILDINGS = [
+  {
+    id: 'feynman',
+    label: '费曼教室',
+    color: 0x1a1a2e,
+    emissive: 0x0a0a1f,
+    pos: [-3.5, 0, 0],
+    tag: '主动学习',
+    desc: '用自己的话解释知识，暴露理解盲区。费曼技巧核心：教是最好的学。',
+    points: ['输出倒逼输入', '找到知识断层', '简化重新解释', '循环迭代'],
+  },
+  {
+    id: 'spaced',
+    label: '间隔重复塔',
+    color: 0x1a2e1a,
+    emissive: 0x0a1f0a,
+    pos: [0, 0, -2],
+    tag: '记忆曲线',
+    desc: '依据遗忘曲线在最优时机复习，以最小代价维持长期记忆。',
+    points: ['艾宾浩斯曲线', '主动回忆', '间隔调度算法', '闪卡系统'],
+  },
+  {
+    id: 'chunking',
+    label: '组块图书馆',
+    color: 0x2e1a1a,
+    emissive: 0x1f0a0a,
+    pos: [3.5, 0, 0],
+    tag: '结构化理解',
+    desc: '将碎片信息压缩为有意义的组块，降低工作记忆负担，加速模式识别。',
+    points: ['组块压缩', '心智模型', '类比迁移', '刻意练习'],
+  },
+];
+
+// ── scene ─────────────────────────────────────────────────────────
+let W = window.innerWidth, H = window.innerHeight;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0a0a);
+scene.fog = new THREE.Fog(0x0a0a0a, 12, 28);
+
+const camera = new THREE.PerspectiveCamera(55, W / H, 0.1, 100);
+camera.position.set(0, 5, 10);
+camera.lookAt(0, 0, 0);
+
+// lights
+scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+const dir = new THREE.DirectionalLight(0xffffff, 0.8);
+dir.position.set(5, 10, 5);
+dir.castShadow = true;
+scene.add(dir);
+
+// ground
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 30),
+  new THREE.MeshStandardMaterial({ color: 0x0e0e0e, roughness: 1 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// grid
+const grid = new THREE.GridHelper(30, 30, 0x1a1a1a, 0x141414);
+scene.add(grid);
+
+// buildings
+const meshes = [];
+BUILDINGS.forEach(b => {
+  const g = new THREE.Group();
+
+  // base platform
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(1.8, 0.15, 1.8),
+    new THREE.MeshStandardMaterial({ color: 0x1c1c1c })
+  );
+  base.position.y = 0.075;
+  base.castShadow = true;
+  g.add(base);
+
+  // main body
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 2.4, 1.4),
+    new THREE.MeshStandardMaterial({ color: b.color, emissive: b.emissive, roughness: 0.6, metalness: 0.2 })
+  );
+  body.position.y = 1.35;
+  body.castShadow = true;
+  g.add(body);
+
+  // roof
+  const roof = new THREE.Mesh(
+    new THREE.ConeGeometry(1.1, 0.8, 4),
+    new THREE.MeshStandardMaterial({ color: 0x1e1e1e, roughness: 0.8 })
+  );
+  roof.position.y = 2.95;
+  roof.rotation.y = Math.PI / 4;
+  g.add(roof);
+
+  // label sprite (canvas texture)
+  const c2 = document.createElement('canvas');
+  c2.width = 256; c2.height = 64;
+  const ctx = c2.getContext('2d');
+  ctx.fillStyle = 'rgba(0,0,0,0)';
+  ctx.fillRect(0, 0, 256, 64);
+  ctx.font = 'bold 28px PingFang SC, sans-serif';
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.fillText(b.label, 128, 42);
+  const tex = new THREE.CanvasTexture(c2);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.85 }));
+  sprite.scale.set(2, 0.5, 1);
+  sprite.position.y = 4.1;
+  g.add(sprite);
+
+  g.position.set(...b.pos);
+  g.userData = b;
+  scene.add(g);
+  meshes.push(g);
+});
+
+// ── interaction ───────────────────────────────────────────────────
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let hovered = null;
+
+const npcLines = [
+  '点击建筑进入知识空间',
+  '费曼说：能教会别人，才算真的懂',
+  '你上次复习间隔重复是 3 天前',
+  '组块化思考能减少认知负担',
+];
+let npcIdx = 0;
+setInterval(() => {
+  npcIdx = (npcIdx + 1) % npcLines.length;
+  document.getElementById('npcText').textContent = npcLines[npcIdx];
+}, 5000);
+
+function showCard(data) {
+  document.getElementById('cardTag').textContent = data.tag;
+  document.getElementById('cardName').textContent = data.label;
+  document.getElementById('cardDesc').textContent = data.desc;
+  const pts = document.getElementById('cardPoints');
+  while (pts.firstChild) pts.removeChild(pts.firstChild);
+  data.points.forEach(p => {
+    const span = document.createElement('span');
+    span.className = 'point';
+    span.textContent = p;
+    pts.appendChild(span);
+  });
+  document.getElementById('card').classList.add('show');
+  document.getElementById('npcText').textContent = `进入“${data.label}”了，准备好了吗？`;
+}
+
+document.getElementById('closeCard').onclick =
+document.getElementById('btnClose').onclick =
+document.getElementById('btnTrain').onclick = () => {
+  document.getElementById('card').classList.remove('show');
+};
+
+function resizeRenderer() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  camera.aspect = W / H;
+  camera.updateProjectionMatrix();
+  renderer.setSize(W, H);
+}
+
+window.addEventListener('resize', resizeRenderer);
+
+window.addEventListener('click', e => {
+  mouse.x = (e.clientX / W) * 2 - 1;
+  mouse.y = -(e.clientY / H) * 2 + 1;
+  raycaster.setFromCamera(mouse, camera);
+  for (const g of meshes) {
+    const hits = raycaster.intersectObjects(g.children, true);
+    if (hits.length) { showCard(g.userData); return; }
+  }
+});
+
+// ── orbit (manual, no dep) ────────────────────────────────────────
+let isDrag = false, lastX = 0, lastY = 0;
+let theta = 0, phi = 0.45, radius = 10;
+
+window.addEventListener('mousedown', e => { isDrag = true; lastX = e.clientX; lastY = e.clientY; });
+window.addEventListener('mouseup', () => { isDrag = false; });
+window.addEventListener('mousemove', e => {
+  if (!isDrag) return;
+  theta -= (e.clientX - lastX) * 0.008;
+  phi = Math.max(0.1, Math.min(1.4, phi - (e.clientY - lastY) * 0.006));
+  lastX = e.clientX; lastY = e.clientY;
+});
+window.addEventListener('wheel', e => {
+  radius = Math.max(4, Math.min(20, radius + e.deltaY * 0.01));
+}, { passive: true });
+
+// touch
+let lastTouch = null;
+window.addEventListener('touchstart', e => { lastTouch = e.touches[0]; });
+window.addEventListener('touchmove', e => {
+  if (!lastTouch) return;
+  const t = e.touches[0];
+  theta -= (t.clientX - lastTouch.clientX) * 0.008;
+  phi = Math.max(0.1, Math.min(1.4, phi - (t.clientY - lastTouch.clientY) * 0.006));
+  lastTouch = t;
+});
+
+// ── animate ───────────────────────────────────────────────────────
+let t = 0;
+function animate() {
+  requestAnimationFrame(animate);
+  t += 0.01;
+
+  // gentle float on buildings
+  meshes.forEach((g, i) => {
+    g.position.y = Math.sin(t + i * 1.2) * 0.06;
+  });
+
+  camera.position.x = radius * Math.sin(theta) * Math.cos(phi);
+  camera.position.y = radius * Math.sin(phi) + 1;
+  camera.position.z = radius * Math.cos(theta) * Math.cos(phi);
+  camera.lookAt(0, 1, 0);
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+});
+</script>
+</body>
+</html>

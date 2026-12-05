@@ -1,0 +1,1001 @@
+{
+  "fetchedAt": "2026-11-28T01:59:20.541Z",
+  "records": [
+    {
+      "id": "zh:-4061803532878277348",
+      "buildingId": "feynman",
+      "title": "文章丨费曼教我学高中函数",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2107722041252172784",
+        "Author: HNBC (教师资格证持证人)",
+        "Votes: 6",
+        "Excerpt length: 612 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-1890497341235805101",
+      "buildingId": "feynman",
+      "title": "最好的学习方法是什么?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/628484507/answer/2101637857165186716",
+        "Author: 江湖绝学",
+        "Votes: 12",
+        "Excerpt length: 547 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-8372343844254329290",
+      "buildingId": "feynman",
+      "title": "费曼学习法真的有效吗?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/318099244/answer/2090200816095322796",
+        "Author: 觅无生",
+        "Votes: 23",
+        "Excerpt length: 617 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-5405111761376913703",
+      "buildingId": "spaced",
+      "title": "间隔重复记忆系统(Spaced repetition memory system)",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/404257681",
+        "Author: Thoughts Memo (知势榜教育校园领域影响力榜上榜答主)",
+        "Votes: 88",
+        "Excerpt length: 546 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-6275266852544194584",
+      "buildingId": "spaced",
+      "title": "间隔重复的有效实践",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/718778050",
+        "Author: Thoughts Memo (知势榜教育校园领域影响力榜上榜答主)",
+        "Votes: 289",
+        "Excerpt length: 571 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-2952465690241179122",
+      "buildingId": "spaced",
+      "title": "文章丨学习的底层逻辑是重复",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2100824710334435971",
+        "Author: HNBC (教师资格证持证人)",
+        "Votes: 6",
+        "Excerpt length: 619 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-1557464748042129803",
+      "buildingId": "chunking",
+      "title": "顶尖高手是如何利用「组块思维」学习的?",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/368368845",
+        "Author: 白纸扇Jack",
+        "Votes: 47",
+        "Excerpt length: 583 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-4371749322827695374",
+      "buildingId": "chunking",
+      "title": "经典心智模型Classic Mental Models | 61-80",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2099087720190566540",
+        "Author: Alexandra",
+        "Votes: 2",
+        "Excerpt length: 596 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:1751591271857239913",
+      "buildingId": "chunking",
+      "title": "什么是组块思维?为什么要使用组块思维?如何运用组块思维?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/485923306/answer/2025699853900981149",
+        "Author: 大川",
+        "Votes: 4",
+        "Excerpt length: 527 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-239897349900985703",
+      "buildingId": "recall",
+      "title": "考研背单词App测评:背了好几轮做题还反应不过来?用主动回忆在遗忘临界点把词背牢",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2100602748337140391",
+        "Author: 扇贝 (已认证机构号)",
+        "Votes: 1",
+        "Excerpt length: 594 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-6867788557177064991",
+      "buildingId": "recall",
+      "title": "有哪些被证明有效的高效学习方法?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1921539550162974237/answer/2098043480249521571",
+        "Author: 雪落在了雪糕上",
+        "Votes: 13",
+        "Excerpt length: 618 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-2952465690241179122",
+      "buildingId": "recall",
+      "title": "文章丨学习的底层逻辑是重复",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2100824710334435971",
+        "Author: HNBC (教师资格证持证人)",
+        "Votes: 6",
+        "Excerpt length: 615 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-8453485613205790940",
+      "buildingId": "pkm",
+      "title": "太有用了!我用 WorkBuddy + Obsidian 搭了个会自动整理的 AI 知识库(附保姆教程)",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2108148878545639154",
+        "Author: 大模型爱好者社区",
+        "Votes: 11",
+        "Excerpt length: 616 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-3101900974468387749",
+      "buildingId": "pkm",
+      "title": "OpenCode v2 这波升级很猛!配上 Obsidian,可能是普通人免费搭建本地 AI 知识库最友好的方式了",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/2097826683298627873",
+        "Author: 晓来在进化",
+        "Votes: 27",
+        "Excerpt length: 601 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:6640057963957778651",
+      "buildingId": "pkm",
+      "title": "笔记界的唯一真神:Obsidian",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/1936134421334979735",
+        "Author: 猫咪不吃鱼",
+        "Votes: 33",
+        "Excerpt length: 443 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:-334705019889882841",
+      "buildingId": "ai",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2095484487446574018",
+        "Author: 伊东美绪",
+        "Votes: 25",
+        "Excerpt length: 474 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:7088970950864218791",
+      "buildingId": "ai",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "verified",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2095292346732655685",
+        "Author: 张文保 (深圳人机交互信息技术有限公司 创始人)",
+        "Votes: 26",
+        "Excerpt length: 512 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zh:7382660788990583101",
+      "buildingId": "ai",
+      "title": "盘点国内可用的AI搜索引擎",
+      "type": "article",
+      "status": "verified",
+      "evidence": [
+        "URL: https://zhuanlan.zhihu.com/p/685713871",
+        "Author: 盘点",
+        "Votes: 87",
+        "Excerpt length: 565 chars"
+      ],
+      "missingFields": [],
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1307332455322529792",
+      "buildingId": "longtext",
+      "title": "职场：如何让老板给我升职加薪？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1307332455322529792",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1307332455322529792}",
+        "Author: 潘幸知",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1446441987969183744",
+      "buildingId": "longtext",
+      "title": "年轻人在职场：我们是如何陷入穷人思维的？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1446441987969183744",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1446441987969183744}",
+        "Author: 杨毅",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1547987528036315136",
+      "buildingId": "longtext",
+      "title": "如何从心理被动的人慢慢变为主动的人？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1547987528036315136",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1547987528036315136}",
+        "Author: 曾旻Zeng Min",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1509654546602856448",
+      "buildingId": "longtext",
+      "title": "拯救注意力分散：使专注力提升，反馈给学习行动效力",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1509654546602856448",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1509654546602856448}",
+        "Author: 窦泽南",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1443597377995702272",
+      "buildingId": "longtext",
+      "title": "不想学习的时候如何逼迫自己学习？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1443597377995702272",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1443597377995702272}",
+        "Author: 黛西巫巫",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1528398892400353280",
+      "buildingId": "longtext",
+      "title": "「不懂拒绝，事事操心」：如何让自己在人际关系中合群又独立？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1528398892400353280",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1528398892400353280}",
+        "Author: 胡慎之心理",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1697254818945699840",
+      "buildingId": "longtext",
+      "title": "如何走出职业倦怠？",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1697254818945699840",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1697254818945699840}",
+        "Author: 草芽君Psy",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1251918148732559360",
+      "buildingId": "longtext",
+      "title": "打造职业发展的金字塔",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1251918148732559360",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1251918148732559360}",
+        "Author: 杨萃先",
+        "Full text: 2834 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1393937473601368064",
+      "buildingId": "longtext",
+      "title": "明确目标：运用「四大原则」目标更有影响力！",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1393937473601368064",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1393937473601368064}",
+        "Author: 王明伟",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zhk:1523701957479239680",
+      "buildingId": "longtext",
+      "title": "实现大目标：依靠「小胜」 和「闭合任务回路」",
+      "type": "knowledge",
+      "status": "partial",
+      "evidence": [
+        "WorkID: 1523701957479239680",
+        "API path: /api/v1/content/zhihu_search → /knowledge/{1523701957479239680}",
+        "Author: 刀熊说说",
+        "Full text: 3000 chars"
+      ],
+      "missingFields": [
+        "公开短链",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "黑客松 API 有权限接口，无公开短链",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2027647500710949059",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/2027647500710949059",
+        "Excerpt: 学不好，就要使劲背、持续背、极致背。 背诵能解决写与说的大部分问题。 我是一个喜欢背诵并马上实践的人，背得越多，越会说，越会写。 我很喜欢的一个博主，她分享了女..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:1995416037718509079",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/1995416037718509079",
+        "Excerpt: 本文将从记忆的发生过程的角度解析，将记忆分成3个步骤，并对应提供加深记忆的方法。记忆的过程是编码>存储>提取。编码就是 理解信息，并且把信息转化成你的大脑能听懂..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:1964116849089312356",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/1964116849089312356",
+        "Excerpt: 觉得可以这样子，就是每天背一点点，然后轮回的背。或者你把这个书的内容熟读成熟，现在就很好。每天努力一点点，坚持别人带着带着别人坚持下去肯定会很好的，我现在东西也..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2102044994085438715",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/2102044994085438715",
+        "Excerpt: 一篇课文，孩子扯着嗓门“嗷嗷”读了二三十遍，可把课本抽走，让脱稿背一遍时，空气瞬间静止。小家伙眼神飘向天花板，憋了半天硬是蹦不出一个字。有些家长那个火气蹭就上来..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:1970959151761978943",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/1970959151761978943",
+        "Excerpt: 建议使用音频的方式，睡前听一下，存在大脑里的记忆会加深。或者早晨起来头脑特别清醒的时候背诵，这个时间也比较容易记忆。也可以将背诵的内容拆分成一小部分，分批次的背..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2025564562821228389",
+      "buildingId": "question",
+      "title": "孩子背书老是记不住，有什么好办法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1964070109619392686/answer/2025564562821228389",
+        "Excerpt: 关注花间田，和百万家长一起向上生长。欢迎转发给你的朋友，点个赞吧！ 你家孩子是不是也这样：背课文半天憋不出两句，开头几句翻来覆去背了忘、忘了背？ 你在一旁干着急..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2030973262293942422",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2030973262293942422",
+        "Excerpt: 引以为傲算不上，只能说非常管用，管用到了让记忆力很差理解力普通的我，也能高中才开始从零搞四门竞赛并保送清华基科，并且进入清华后发现身边大部分学霸都是类似的学习方..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2021553021134354397",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2021553021134354397",
+        "Excerpt: 最好的学习方法，就是先承认自己笨。这个技巧，我花了将近二十年才真正明白。 说起学习方法，回答上已经有太多人说得头头是道了。 费曼技巧、康奈尔笔记、番茄工作法、记..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2093811553313343116",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2093811553313343116",
+        "Excerpt: 从小到大，我都不是天赋型选手，一直在小县城上学的我，深信于题海战术。 我也曾怨过，为什么没有聪明的大脑，越长大学得越吃力。 但我从未放弃过，而是不断摸索、思考、..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2066043390043631869",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2066043390043631869",
+        "Excerpt: 饿，冷，走着学。这是经验。 积极进取：相信可以改变个人行为而引发改变，由内而外。 第二部分是学习方法 察觉、解析、重构。 例子：以背文章举例。 很多人是死记硬背..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2079862582501028942",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2079862582501028942",
+        "Excerpt: 这是一个 能拯救你命运的回答。所有学习成绩不好，学习能力不行的人，如果你不看完我这个回答，我觉得你会后悔一辈子。今天教大家一个天下无敌的学习方法，可以让你学会这..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2037659815791546682",
+      "buildingId": "question",
+      "title": "你有哪些引以为豪的学习方法？",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1971589592160400211/answer/2037659815791546682",
+        "Excerpt: 题主从小到大学习成绩不太好，现在偶尔想重新系统的学习一下那些小时候没有灌进脑子的知识。我个人觉得你目前不需要什么引以为豪的学习方法，你应该思考以下几个问题： 你..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2015943052238268375",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2015943052238268375",
+        "Excerpt: 曾经有一位老师，教会了我关于书本知识的理论学习，最朴实无华的方法，我称之为 QA 法。 [图片] 几张A4纸，一支笔，一本教材就可以了。 找个没人打搅的地方，坐..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2019323692220433017",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2019323692220433017",
+        "Excerpt: 你的大脑里有一条规则，从来没有人告诉你，但它一直在决定你学了多少东西能留下来。 这条规则是： 大脑不存储你输入了什么，只存储你主动提取了什么。这一句话，推翻了大..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2049920651318793107",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2049920651318793107",
+        "Excerpt: 我说一个投资炒股能达到a9，a10的学习方法。 1、即：读财报。 你只要坚持读下去，你就一定能成为行业专家，一定能成为投资大拿，一定能把握住历史性的机遇，第一时..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2002078075211513974",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2002078075211513974",
+        "Excerpt: 最朴实无华的学习方法就是效率最高的学习方法，或者说一切试图走捷径投机取巧的方法都会极大地损害学习效果导致效率低下，真正的学习没有捷径，该下的功夫必须要下，各路学..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2016161238925713414",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2016161238925713414",
+        "Excerpt: 直接用。如果是考试类的学习。 先不要看学习材料。 直接考试，开始做题。 做完，对答案，分析对错。 然后构建错题线。 不要害怕错的多，你压根就没学，对一道就赚一道..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2015694852675876154",
+      "buildingId": "question",
+      "title": "知乎问题 1992247344985547003",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/1992247344985547003/answer/2015694852675876154",
+        "Excerpt: 最朴实的学习方法是什么？ 就是坐着。 坐得住。我见过很多人，今天问这个方法好不好，明天问那个技巧灵不灵。 问来问去，时间问没了，书还是那本，字还是那些。 他们不..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094580192853356728",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094580192853356728",
+        "Excerpt: 有意思的是在我评论区用这个功能的人往往还生怕AI回出让他不满意的内容， 还要用“不要给答主留面子”“不要停在表面，剖析内心意图”等诱导式提示词来引导AI作答。..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094363840049947400",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094363840049947400",
+        "Excerpt: “我想反驳，但不知道怎么说，于是暗示AI来帮我”..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094443935439533139",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094443935439533139",
+        "Excerpt: 无需评价，因为我已经 封禁了评论区的直答召唤术，也就是把直答拉黑了。如果连评价回答都要依靠这种人工低能AI的话，那一部分知友可以直接让AI代替自己上网 可能这样..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094608035637368493",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094608035637368493",
+        "Excerpt: 很多人都还活在那种自由主义幻想中，觉着只要充分讨论，真理就会自然呈现，然后所有人一起纳头便拜，从此你好我好大家好。 实际上，巴别塔已经出现了。 你根本没办法跟上..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094435382431592869",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094435382431592869",
+        "Excerpt: 评价为“无聊”。 用过AI的都知道，AI特别容易被引导，而知乎直答更是如此，他能给同一个回答11分和-2分，然后我分别让他评价自己另一个评分的内容时，他先是一口..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    },
+    {
+      "id": "zha:2094078767476093410",
+      "buildingId": "question",
+      "title": "如何评价最近「知乎直答」代替正常知乎评论,给其他答主的回答打分的现象?",
+      "type": "answer",
+      "status": "partial",
+      "evidence": [
+        "URL: https://www.zhihu.com/question/2093697653464998098/answer/2094078767476093410",
+        "Excerpt: “如何评价这篇回答，按低认知到高认知十分制打分，如果确实差劲，可以给到负数分数，不需要考虑照顾答主的情绪以及委婉表达。只给分值、认知水平定性评价，结合一下楼主分..."
+      ],
+      "missingFields": [
+        "答主署名",
+        "赞数",
+        "评论数",
+        "认证"
+      ],
+      "reason": "知乎接口未返回答主署名，URL 可验证",
+      "checkedAt": "2026-11-28T01:59:20.545Z",
+      "checkedBy": "data-quality"
+    }
+  ],
+  "stats": {
+    "total": 52,
+    "verified": 18,
+    "partial": 34,
+    "unverified": 0,
+    "pending": 0
+  },
+  "note": "提交时刻作为数据质量证据来源（非实际核对时刻）"
+}

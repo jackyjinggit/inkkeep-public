@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>笔墨流心 · Inkkeep</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0a;
+    color: #e8e8e0;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo {
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: #fff;
+    margin-bottom: .4rem;
+  }
+  .sub {
+    font-size: .95rem;
+    color: #666;
+    margin-bottom: 3rem;
+    letter-spacing: .12em;
+  }
+  .modes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    width: min(560px, 92vw);
+  }
+  .mode-card {
+    background: #141414;
+    border: 1px solid #242424;
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .mode-card:hover {
+    border-color: #3a3a3a;
+    background: #1c1c1c;
+  }
+  .mode-card .icon { font-size: 1.6rem; margin-bottom: .6rem; }
+  .mode-card .name { font-size: 1rem; font-weight: 600; margin-bottom: .3rem; }
+  .mode-card .desc { font-size: .8rem; color: #666; line-height: 1.5; }
+  .npc {
+    margin-top: 2.8rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    background: #141414;
+    border: 1px solid #242424;
+    border-radius: 24px;
+    padding: .7rem 1.2rem;
+    font-size: .85rem;
+    color: #888;
+    width: min(560px, 92vw);
+  }
+  .npc-avatar {
+    width: 36px; height: 36px;
+    background: #222;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .badge {
+    display: inline-block;
+    background: #1e1e1e;
+    border: 1px solid #2e2e2e;
+    border-radius: 4px;
+    font-size: .7rem;
+    padding: .15rem .5rem;
+    color: #555;
+    margin-top: 2rem;
+    letter-spacing: .08em;
+  }
+</style>
+</head>
+<body>
+  <div class="logo">笔墨流心</div>
+  <div class="sub">INKKEEP · 学习宫殿</div>
+
+  <div class="modes">
+    <a class="mode-card" href="blueprint.html">
+      <div class="icon">蓝图</div>
+      <div class="name">蓝图模式</div>
+      <div class="desc">搭建场景，绑定笔记，给建筑打标签 · 预览</div>
+    </a>
+    <a class="mode-card" href="roam.html">
+      <div class="icon">漫游</div>
+      <div class="name">漫游模式</div>
+      <div class="desc">在场景里点击建筑，直接交互知识点</div>
+    </a>
+    <a class="mode-card" href="train.html">
+      <div class="icon">训练</div>
+      <div class="name">训练模式</div>
+      <div class="desc">答题、打标记，后台更新学习统计 · 预览</div>
+    </a>
+    <a class="mode-card" href="stats.html">
+      <div class="icon">数据</div>
+      <div class="name">数据面板</div>
+      <div class="desc">展示本次练习的学习数据与复习曲线 · 预览</div>
+    </a>
+  </div>
+
+  <div class="npc">
+      <div class="npc-avatar">看山</div>
+    <span>看山说：你有 3 个知识点超过 7 天没复习了，要去转转吗？</span>
+  </div>
+
+  <div class="badge">MVP · 2026-11-23 · prototype</div>
+</body>
+</html>
